@@ -25,7 +25,10 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
 
 /* ---------- nav tools ---------- */
-.nav-tools { display: flex; gap: 6px; margin-left: auto; margin-right: 18px; }
+.nav-tools { display: flex; gap: 6px; order: 3; margin-left: 18px; }
+.site-nav nav { margin-left: auto; }
+@media (min-width: 751px) { .nav-kuromi { left: calc(9% + 175px); } }
+@media (max-width: 750px) { .nav-tools { order: 0; margin-left: auto; } .site-nav nav { margin-left: 0; } }
 .tool {
     width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line-soft); display: grid; place-items: center;
     font-size: 16px; cursor: pointer; transition: background .2s, transform .2s;
