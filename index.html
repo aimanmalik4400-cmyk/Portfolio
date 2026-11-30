@@ -585,7 +585,310 @@ footer span {
     color: var(--pink);
 }
 
+/* ============ EXTRA MAGIC ============ */
+
+/* scroll progress bar */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--lavender));
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 300;
+    box-shadow: 0 0 12px var(--pink);
+}
+
+/* twinkling sky overlay */
+.sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.sky span {
+    position: absolute;
+    color: var(--lavender);
+    opacity: 0;
+    animation: twinkle 4s infinite ease-in-out;
+    text-shadow: 0 0 6px currentColor;
+}
+
+.sky span:nth-child(3n) { color: var(--pink); }
+
+/* glassy nav after scrolling */
+nav {
+    transition: background .4s, box-shadow .4s;
+}
+
+nav.scrolled {
+    background: #160f21cc;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px #00000055;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 4px 0;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender));
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-links a.active {
+    color: var(--pink);
+}
+
+/* shimmering name */
+.hero h1 span {
+    background: linear-gradient(90deg, var(--lavender), var(--pink), #ffffff, var(--lavender));
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 18px #a75ce088);
+    animation: shimmer 6s linear infinite;
+}
+
+/* typing line */
+.typed-line {
+    font-size: 18px;
+    color: var(--muted);
+    margin: -8px 0 18px;
+    min-height: 28px;
+}
+
+.typed-line #typed {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+.caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 3px;
+    vertical-align: -3px;
+    background: var(--pink);
+    animation: blink 1s steps(1) infinite;
+}
+
+/* hero card orbit + heartbeat */
+.hero-card {
+    position: relative;
+}
+
+.hero-card span.heart {
+    animation: heartbeat 1.6s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px #ff9acb88);
+}
+
+.orbit {
+    position: absolute;
+    width: 135%;
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    border: 1px dashed #ff9acb44;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 22s linear infinite;
+    pointer-events: none;
+}
+
+.orbit i {
+    position: absolute;
+    font-style: normal;
+    font-size: 22px;
+    color: var(--pink);
+    text-shadow: 0 0 10px currentColor;
+}
+
+.orbit i:nth-child(1) { top: -13px; left: 50%; }
+.orbit i:nth-child(2) { bottom: 12%; left: 4%; color: var(--lavender); }
+.orbit i:nth-child(3) { bottom: 12%; right: 4%; }
+
+/* reveal on scroll (uses `translate` so it never fights hover transforms) */
+.reveal {
+    opacity: 0;
+    translate: 0 40px;
+    transition:
+        opacity .8s ease,
+        translate .8s cubic-bezier(.2, .8, .2, 1),
+        transform .3s, background .3s, box-shadow .3s,
+        border-color .3s, color .3s;
+}
+
+.reveal.in {
+    opacity: 1;
+    translate: none;
+}
+
+/* roaming jumping kuromi */
+.roam-kuromi {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 88px;
+    z-index: 150;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s;
+    will-change: transform;
+}
+
+.roam-kuromi.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.roam-kuromi img {
+    display: block;
+    width: 100%;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 6px 14px #bd83ed88);
+    scale: 0;
+    transition: scale .5s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.roam-kuromi.show img {
+    scale: 1;
+}
+
+.roam-kuromi:hover img {
+    filter: drop-shadow(0 6px 18px #ff9acbcc);
+}
+
+.bubble {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-bottom: 8px;
+    padding: 7px 13px;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1b1025;
+    background: var(--lavender);
+    border-radius: 14px;
+    box-shadow: 0 6px 20px #00000055;
+    transform: translateX(-50%) scale(0);
+    transform-origin: bottom center;
+    transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
+    pointer-events: none;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-top-color: var(--lavender);
+}
+
+.bubble.show {
+    transform: translateX(-50%) scale(1);
+}
+
+.roam-kuromi.edge-left .bubble { left: 0; transform: translateX(0) scale(0); transform-origin: bottom left; }
+.roam-kuromi.edge-left .bubble.show { transform: translateX(0) scale(1); }
+.roam-kuromi.edge-left .bubble::after { left: 24px; }
+.roam-kuromi.edge-right .bubble { left: auto; right: 0; transform: translateX(0) scale(0); transform-origin: bottom right; }
+.roam-kuromi.edge-right .bubble.show { transform: translateX(0) scale(1); }
+.roam-kuromi.edge-right .bubble::after { left: auto; right: 18px; }
+
+/* particles (sparkles, hearts, cursor trail) */
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 400;
+    color: var(--pink);
+    text-shadow: 0 0 8px currentColor;
+    user-select: none;
+}
+
+/* back to top */
+.to-top {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--lavender);
+    border-radius: 50%;
+    background: #21152fdd;
+    color: var(--pink);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 140;
+    opacity: 0;
+    translate: 0 20px;
+    pointer-events: none;
+    transition: opacity .3s, translate .3s, background .3s, color .3s;
+    box-shadow: 0 0 20px #a75ce055;
+}
+
+.to-top.show {
+    opacity: 1;
+    translate: none;
+    pointer-events: auto;
+}
+
+.to-top:hover {
+    background: var(--pink);
+    color: #1b1025;
+}
+
 /* ANIMATIONS */
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(.6); }
+    50% { opacity: .75; transform: scale(1); }
+}
+
+@keyframes shimmer {
+    to { background-position: 300% 0; }
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 
 @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -696,6 +999,21 @@ footer span {
     .journey-box {
         padding: 30px 20px;
     }
+
+    .roam-kuromi {
+        width: 64px;
+    }
+
+    .typed-line {
+        font-size: 15px;
+    }
+
+    .to-top {
+        left: 14px;
+        bottom: 14px;
+        width: 42px;
+        height: 42px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -709,6 +1027,17 @@ footer span {
 </head>
 
 <body>
+
+<div class="scroll-progress"></div>
+<div class="sky" aria-hidden="true"></div>
+
+<!-- ROAMING KUROMI (jumps around as you scroll, click her!) -->
+<div class="roam-kuromi" aria-hidden="true" title="Click me!">
+    <div class="bubble"></div>
+    <img src="kuromi.png" alt="">
+</div>
+
+<button class="to-top" aria-label="Back to top">♡</button>
 
 <!-- NAVIGATION -->
 
@@ -746,6 +1075,10 @@ footer span {
             Hi, I'm <span>Aiman Malik</span>
         </h1>
 
+        <div class="typed-line">
+            I'm <span id="typed">a curious student ✦</span><span class="caret"></span>
+        </div>
+
         <p>
             A 19-year-old student, passionate learner and
             aspiring computer scientist. I believe in
@@ -762,7 +1095,8 @@ footer span {
     </div>
 
     <div class="hero-card">
-        <span>🖤</span>
+        <div class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></div>
+        <span class="heart">🖤</span>
     </div>
 
 </section>
@@ -1025,6 +1359,257 @@ footer span {
     Designed with <span>♥</span> by Aiman Malik |
     © 2026 All Rights Reserved.
 </footer>
+
+<script>
+(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = matchMedia('(pointer: fine)').matches;
+    const rand = (a, b) => a + Math.random() * (b - a);
+
+    /* ---------- particles ---------- */
+    function particle(x, y, ch, dx, dy, dur = 900, size = 14, color) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        p.textContent = ch;
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        p.style.fontSize = size + 'px';
+        if (color) p.style.color = color;
+        document.body.appendChild(p);
+        p.animate([
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)`, opacity: 0 }
+        ], { duration: dur, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = () => p.remove();
+    }
+
+    /* ---------- twinkling sky ---------- */
+    const sky = document.querySelector('.sky');
+    const glyphs = ['✦', '✧', '•', '•', '•', '♡'];
+    for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span');
+        s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+        s.style.left = rand(0, 100) + '%';
+        s.style.top = rand(0, 100) + '%';
+        s.style.fontSize = rand(6, 15) + 'px';
+        s.style.animationDelay = rand(0, 5) + 's';
+        s.style.animationDuration = rand(2.5, 6) + 's';
+        sky.appendChild(s);
+    }
+
+    /* ---------- progress bar, glassy nav, parallax, back-to-top ---------- */
+    const bar = document.querySelector('.scroll-progress');
+    const nav = document.querySelector('nav');
+    const heroK = document.querySelector('.hero-kuromi');
+    const toTop = document.querySelector('.to-top');
+
+    function onScrollUI() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+        nav.classList.toggle('scrolled', scrollY > 20);
+        toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
+        if (!reduce && scrollY < innerHeight * 1.5) {
+            heroK.style.translate = `0 ${scrollY * 0.35}px`;
+        }
+    }
+    addEventListener('scroll', onScrollUI, { passive: true });
+    onScrollUI();
+    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+    /* ---------- typing effect ---------- */
+    const typed = document.getElementById('typed');
+    const words = ['a curious student ✦', 'a big dreamer ♡', 'a future computer scientist', 'a patient teacher ✧', 'learning C++ every day'];
+    if (!reduce) {
+        let w = 0, i = 0, deleting = false;
+        (function tick() {
+            const chars = Array.from(words[w]);
+            i += deleting ? -1 : 1;
+            typed.textContent = chars.slice(0, i).join('');
+            let delay = deleting ? 35 : 75;
+            if (!deleting && i === chars.length) { deleting = true; delay = 1700; }
+            else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+            setTimeout(tick, delay);
+        })();
+    }
+
+    /* ---------- reveal on scroll ---------- */
+    const revealSel = '.section-label, .section-title, .about-box, .stat, .timeline-item, .experience-card, .journey-box, .skill, .contact h2, .contact p, .contact .button';
+    if (!reduce && 'IntersectionObserver' in window) {
+        const items = document.querySelectorAll(revealSel);
+        const io = new IntersectionObserver(entries => entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('in');
+            setTimeout(() => { e.target.style.transitionDelay = ''; }, 1600);
+            io.unobserve(e.target);
+        }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(el => {
+            if (el.closest('.hero')) return;
+            const sibs = [...el.parentElement.children].filter(c => c.matches(revealSel));
+            el.style.transitionDelay = Math.min(sibs.indexOf(el), 8) * 80 + 'ms';
+            el.classList.add('reveal');
+            io.observe(el);
+        });
+    }
+
+    /* ---------- count-up stats ---------- */
+    document.querySelectorAll('.stat h3').forEach(h => {
+        const m = h.textContent.trim().match(/^(\d+)(.*)$/);
+        if (!m || reduce) return;
+        const target = +m[1], pad = m[1].length, suffix = m[2];
+        const fmt = v => String(v).padStart(pad, '0') + suffix;
+        h.textContent = fmt(0);
+        const io = new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) return;
+            io.disconnect();
+            const start = performance.now();
+            (function step(now) {
+                const t = Math.min((now - start) / 1400, 1);
+                h.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
+                if (t < 1) requestAnimationFrame(step);
+            })(start);
+        }, { threshold: 0.6 });
+        io.observe(h);
+    });
+
+    /* ---------- active nav link + nav kuromi flip ---------- */
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const navK = document.querySelector('.nav-kuromi');
+    let current = '';
+    const secIO = new IntersectionObserver(entries => entries.forEach(e => {
+        if (!e.isIntersecting || e.target.id === current) return;
+        current = e.target.id;
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+        if (!reduce) navK.animate([
+            { transform: 'translateX(-50%) translateY(0) rotate(0deg)' },
+            { transform: 'translateX(-50%) translateY(-20px) rotate(180deg)', offset: 0.45 },
+            { transform: 'translateX(-50%) translateY(0) rotate(360deg)' }
+        ], { duration: 750, easing: 'ease-out' });
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(s => secIO.observe(s));
+
+    /* ---------- roaming, jumping kuromi ---------- */
+    const roam = document.querySelector('.roam-kuromi');
+    const rImg = roam.querySelector('img');
+    const bubble = roam.querySelector('.bubble');
+    const lines = ['Keep scrolling! ♡', 'Boo! ✦', 'Hehe~', 'Wheee!', 'Catch me!', 'Nice portfolio, right?', 'Hire Aiman! ✧'];
+    let pos = { x: 0, y: 0 }, jumping = false, acc = 0, lastY = scrollY, hops = 0, bubbleTimer;
+
+    const size = () => roam.offsetWidth || 88;
+    const place = () => { roam.style.transform = `translate(${pos.x}px, ${pos.y}px)`; };
+    function setEdge() {
+        const w = size();
+        roam.classList.toggle('edge-left', pos.x < 90);
+        roam.classList.toggle('edge-right', pos.x > innerWidth - w - 90);
+    }
+    function home() {
+        pos = { x: innerWidth - size() - 24, y: innerHeight - size() * 1.1 - 24 };
+        place(); setEdge();
+    }
+    function pickSpot() {
+        const w = size(), h = w * 1.1;
+        const minX = 12, maxX = innerWidth - w - 12;
+        const minY = Math.max(140, innerHeight * 0.3), maxY = innerHeight - h - 16;
+        let x, tries = 0;
+        do { x = rand(minX, maxX); } while (Math.abs(x - pos.x) < Math.min(200, innerWidth * 0.3) && ++tries < 12);
+        return { x, y: rand(minY, Math.max(minY, maxY)) };
+    }
+    function say(text) {
+        bubble.textContent = text || lines[Math.floor(Math.random() * lines.length)];
+        bubble.classList.add('show');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1800);
+    }
+    function landingPuff() {
+        const w = size(), cx = pos.x + w / 2, cy = pos.y + w * 1.05;
+        for (let i = 0; i < 6; i++) {
+            const ang = Math.PI + (i / 5) * Math.PI;
+            particle(cx, cy, i % 2 ? '✦' : '✧', Math.cos(ang) * rand(30, 55), Math.sin(ang) * rand(10, 30), 700, rand(9, 14),
+                i % 2 ? '#ff9acb' : '#d7a7ff');
+        }
+    }
+    function jump(to) {
+        if (jumping) return;
+        jumping = true;
+        bubble.classList.remove('show');
+        const from = { ...pos };
+        const dir = to.x >= from.x ? 1 : -1;
+        const apex = Math.min(from.y, to.y) - rand(90, 200);
+        const ctrl = 2 * apex - (from.y + to.y) / 2;
+        const dist = Math.hypot(to.x - from.x, to.y - from.y);
+        const dur = Math.min(1000, 550 + dist * 0.5);
+        const spin = (++hops % 4 === 0) ? 360 * dir : 0;
+
+        const frames = [];
+        const N = 28;
+        for (let k = 0; k <= N; k++) {
+            const t = k / N;
+            const x = from.x + (to.x - from.x) * t;
+            const y = (1 - t) ** 2 * from.y + 2 * (1 - t) * t * ctrl + t * t * to.y;
+            frames.push({ transform: `translate(${x}px, ${y}px) rotate(${Math.sin(t * Math.PI) * 16 * dir}deg)` });
+        }
+
+        pos = to;
+        place();
+        setEdge();
+        roam.animate(frames, { duration: dur, easing: 'linear' });
+        rImg.animate([
+            { transform: 'scale(1.2, .78) rotate(0deg)' },
+            { transform: 'scale(.88, 1.15) rotate(0deg)', offset: 0.18 },
+            { transform: `scale(1, 1) rotate(${spin}deg)`, offset: 0.82 },
+            { transform: `scale(1.25, .75) rotate(${spin}deg)`, offset: 0.9 },
+            { transform: `scale(1, 1) rotate(${spin}deg)` }
+        ], { duration: dur, easing: 'ease-out' }).onfinish = () => {
+            jumping = false;
+            landingPuff();
+            if (Math.random() < 0.3) say();
+        };
+    }
+
+    home();
+
+    addEventListener('scroll', () => {
+        const y = scrollY;
+        roam.classList.toggle('show', y > 140);
+        acc += Math.abs(y - lastY);
+        lastY = y;
+        if (!reduce && y > 140 && acc > 260 && !jumping) {
+            acc = 0;
+            jump(pickSpot());
+        }
+    }, { passive: true });
+
+    roam.addEventListener('click', () => {
+        const w = size(), cx = pos.x + w / 2, cy = pos.y + w / 2;
+        for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * Math.PI * 2;
+            particle(cx, cy, i % 3 ? '♡' : '🖤', Math.cos(ang) * rand(50, 90), Math.sin(ang) * rand(50, 90), 1000, rand(12, 20),
+                i % 2 ? '#ff9acb' : '#d7a7ff');
+        }
+        if (reduce) { say('Hehe~ ♡'); return; }
+        jump(pickSpot());
+        setTimeout(() => say('Hehe~ ♡'), 650);
+    });
+
+    addEventListener('resize', () => {
+        const w = size();
+        pos.x = Math.min(Math.max(12, pos.x), innerWidth - w - 12);
+        pos.y = Math.min(Math.max(120, pos.y), innerHeight - w * 1.1 - 12);
+        place(); setEdge();
+    });
+
+    /* ---------- sparkle cursor trail (desktop only) ---------- */
+    if (finePointer && !reduce) {
+        let last = 0;
+        addEventListener('pointermove', e => {
+            const now = performance.now();
+            if (now - last < 45) return;
+            last = now;
+            particle(e.clientX, e.clientY, Math.random() < 0.5 ? '✦' : '♡',
+                rand(-15, 15), rand(20, 45), 800, rand(8, 14),
+                Math.random() < 0.5 ? '#ff9acb' : '#d7a7ff');
+        }, { passive: true });
+    }
+})();
+</script>
 
 </body>
 </html>
