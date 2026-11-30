@@ -36,12 +36,10 @@ body {
 
 a { text-decoration: none; }
 
-/* KUROMI ORIGINAL SVG CHARACTER */
+/* KUROMI IMAGE */
 
-.kuromi-art {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+.nav-kuromi, .hero-kuromi, .jumping-kuromi {
+    object-fit: contain;
 }
 
 /* NAVBAR */
@@ -712,101 +710,13 @@ footer span {
 
 <body>
 
-<!-- REUSABLE KUROMI-INSPIRED CHARACTER -->
-<svg width="0" height="0" style="position:absolute">
-<defs>
-<symbol id="kuromi" viewBox="0 0 300 350">
-
-    <!-- POINTED EARS -->
-    <path d="M80 120 Q35 85 38 8 Q100 28 125 103Z"
-          fill="#17101f" stroke="#b77be7" stroke-width="5"/>
-
-    <path d="M190 105 Q240 55 265 10 Q277 85 224 127Z"
-          fill="#17101f" stroke="#b77be7" stroke-width="5"/>
-
-    <path d="M77 91 L54 35 Q85 51 106 104Z" fill="#8b4db0"/>
-    <path d="M216 95 L250 35 Q239 78 201 115Z" fill="#8b4db0"/>
-
-    <!-- HOOD -->
-    <path d="M45 180 Q35 65 145 58 Q263 54 258 177
-             Q275 256 211 281 Q150 309 84 277
-             Q34 252 45 180Z"
-          fill="#17101f" stroke="#bd83ed" stroke-width="5"/>
-
-    <!-- FACE -->
-    <ellipse cx="150" cy="183" rx="79" ry="76"
-             fill="#fff6fc" stroke="#33213f" stroke-width="3"/>
-
-    <!-- EYES -->
-    <ellipse cx="119" cy="179" rx="8" ry="12" fill="#21152f"/>
-    <ellipse cx="181" cy="179" rx="8" ry="12" fill="#21152f"/>
-
-    <!-- BLUSH -->
-    <ellipse cx="98" cy="201" rx="15" ry="8" fill="#ff9acb" opacity=".8"/>
-    <ellipse cx="202" cy="201" rx="15" ry="8" fill="#ff9acb" opacity=".8"/>
-
-    <!-- MOUTH -->
-    <path d="M143 211 Q150 217 157 211"
-          fill="none" stroke="#21152f" stroke-width="3" stroke-linecap="round"/>
-
-    <!-- PINK SKULL -->
-    <g transform="translate(150 113)">
-        <path d="M-23 0 Q-23 -27 0 -27 Q23 -27 23 0
-                 Q23 12 10 17 L10 26 L-10 26 L-10 17
-                 Q-23 12 -23 0Z"
-              fill="#ff9acb" stroke="#fff" stroke-width="2"/>
-
-        <circle cx="-9" cy="0" r="5" fill="#24152f"/>
-        <circle cx="9" cy="0" r="5" fill="#24152f"/>
-        <path d="M0 8 L-5 13 L5 13Z" fill="#24152f"/>
-        <path d="M-8 19 V25 M0 19 V25 M8 19 V25"
-              stroke="#24152f" stroke-width="2"/>
-    </g>
-
-    <!-- LITTLE BOW -->
-    <path d="M207 75 Q180 53 186 80 Q191 100 211 89
-             Q231 104 239 84 Q245 60 218 72Z"
-          fill="#ff9acb" stroke="#fff" stroke-width="2"/>
-    <circle cx="213" cy="81" r="5" fill="#fff"/>
-
-    <!-- BODY / OUTFIT -->
-    <path d="M105 252 Q150 231 195 252 L216 322
-             Q150 344 84 322Z"
-          fill="#292035" stroke="#bd83ed" stroke-width="4"/>
-
-    <path d="M122 260 L150 290 L178 260"
-          fill="#ff9acb" stroke="#fff" stroke-width="2"/>
-
-    <!-- HANDS -->
-    <circle cx="83" cy="296" r="17" fill="#fff6fc"/>
-    <circle cx="217" cy="296" r="17" fill="#fff6fc"/>
-
-    <!-- BOOTS -->
-    <ellipse cx="119" cy="333" rx="30" ry="12" fill="#17101f"/>
-    <ellipse cx="181" cy="333" rx="30" ry="12" fill="#17101f"/>
-
-    <!-- SPARKLES -->
-    <path d="M25 166 L31 180 L45 186 L31 192 L25 206
-             L19 192 L5 186 L19 180Z" fill="#ff9acb"/>
-
-    <path d="M270 210 L275 220 L286 225 L275 230
-             L270 241 L265 230 L254 225 L265 220Z"
-          fill="#d7a7ff"/>
-
-</symbol>
-</defs>
-</svg>
-
-
 <!-- NAVIGATION -->
 
 <nav>
 
     <div class="logo">AIMAN<span>♡</span></div>
 
-    <svg class="nav-kuromi" viewBox="0 0 300 350">
-        <use href="#kuromi"/>
-    </svg>
+    <img class="nav-kuromi" src="kuromi.png" alt="Kuromi">
 
     <div class="nav-links">
         <a href="#intro">Home</a>
@@ -824,9 +734,7 @@ footer span {
 
 <section class="hero" id="intro">
 
-    <svg class="hero-kuromi" viewBox="0 0 300 350">
-        <use href="#kuromi"/>
-    </svg>
+    <img class="hero-kuromi" src="kuromi.png" alt="Kuromi">
 
     <div class="hero-text">
 
@@ -873,9 +781,7 @@ footer span {
         </h2>
 
         <!-- JUMPING KUROMI BESIDE ABOUT ME -->
-        <svg class="jumping-kuromi" viewBox="0 0 300 350">
-            <use href="#kuromi"/>
-        </svg>
+        <img class="jumping-kuromi" src="kuromi.png" alt="Kuromi">
 
     </div>
 
