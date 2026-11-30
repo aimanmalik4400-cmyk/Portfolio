@@ -1,1453 +1,111 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aiman Malik | My Portfolio</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aiman's little world ♡ | Aiman Malik</title>
+<meta name="description" content="Aiman Malik: first-semester BS Computer Science student at Air University, Islamabad, with about two years of teaching experience. A goth-cute little corner of the internet.">
+<meta name="theme-color" content="#100b18">
+<link rel="icon" href="kuromi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-:root {
-    --black: #100b18;
-    --dark: #191124;
-    --card: #21152f;
-    --purple: #a75ce0;
-    --lavender: #d7a7ff;
-    --pink: #ff9acb;
-    --white: #fff8ff;
-    --muted: #c5b8d0;
-}
-
-body {
-    background: var(--black);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
-}
-
-a { text-decoration: none; }
-
-/* KUROMI IMAGE */
-
-.nav-kuromi, .hero-kuromi, .jumping-kuromi {
-    object-fit: contain;
-}
-
-/* NAVBAR */
-
-nav {
-    height: 85px;
-    padding: 0 9%;
-    background: #160f21;
-    border-bottom: 1px solid #75449a;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--lavender);
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: var(--pink);
-}
-
-.nav-links {
-    display: flex;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: white;
-    font-size: 13px;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: var(--pink);
-}
-
-/* LITTLE KUROMI ON NAVBAR */
-
-.nav-kuromi {
-    position: absolute;
-    width: 85px;
-    height: 100px;
-    top: -21px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 110;
-    pointer-events: none;
-    animation: navBounce 2.5s infinite ease-in-out;
-}
-
-/* HERO */
-
-.hero {
-    min-height: 90vh;
-    padding: 70px 10%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 30px;
-    position: relative;
-    overflow: hidden;
-
-    background:
-    radial-gradient(circle at 78% 30%, #492365 0%, transparent 38%),
-    #100b18;
-}
-
-.hero::before {
-    content: "✦";
-    position: absolute;
-    top: 12%;
-    left: 7%;
-    font-size: 45px;
-    color: var(--pink);
-    opacity: .5;
-}
-
-.hero::after {
-    content: "♡";
-    position: absolute;
-    bottom: 12%;
-    right: 12%;
-    font-size: 70px;
-    color: var(--lavender);
-    opacity: .3;
-}
-
-/* LARGE KUROMI BACKGROUND */
-
-.hero-kuromi {
-    position: absolute;
-    width: 420px;
-    height: 460px;
-    top: 8%;
-    left: 20%;
-    opacity: .28;
-    z-index: 0;
-    pointer-events: none;
-    animation: float 4s infinite ease-in-out;
-    filter: drop-shadow(0 0 25px #c78bff);
-}
-
-.hero-text {
-    max-width: 650px;
-    position: relative;
-    z-index: 2;
-    animation: slideIn 1s ease;
-}
-
-.tag {
-    color: var(--pink);
-    font-size: 13px;
-    letter-spacing: 4px;
-    font-weight: 600;
-}
-
-.hero h1 {
-    font-size: clamp(43px, 6vw, 70px);
-    line-height: 1.2;
-    margin: 22px 0;
-    font-family: 'Playfair Display', serif;
-}
-
-.hero h1 span {
-    color: var(--lavender);
-    text-shadow: 0 0 25px #a75ce088;
-}
-
-.hero p {
-    max-width: 560px;
-    color: #d0c1da;
-    font-size: 15px;
-    line-height: 2;
-}
-
-.button {
-    display: inline-block;
-    margin-top: 28px;
-    padding: 14px 30px;
-    background: linear-gradient(100deg, #8139b5, #c17be9);
-    color: white;
-    border-radius: 30px;
-    font-weight: 600;
-    box-shadow: 0 5px 25px #a75ce044;
-    transition: .3s;
-}
-
-.button:hover {
-    transform: translateY(-5px);
-    background: linear-gradient(100deg, #c17be9, #ff9acb);
-    color: #190e25;
-}
-
-/* RIGHT DECORATION */
-
-.hero-card {
-    width: 270px;
-    height: 330px;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 2;
-    perspective: 900px;
-    animation: float 3s infinite ease-in-out;
-}
-
-.card-inner {
-    position: absolute;
-    inset: 0;
-    border: 2px solid #bd83ed;
-    border-radius: 48% 48% 25px 25px;
-    background: linear-gradient(145deg, #512c70, #171020);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 0 45px #713a9c77, inset 0 0 40px #ff9acb22;
-    transform-style: preserve-3d;
-    cursor: pointer;
-}
-
-.card-inner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), #ffffff2e, transparent 55%);
-    pointer-events: none;
-    transform: translateZ(1px);
-}
-
-.card-kuromi {
-    width: 80%;
-    transform: translateZ(70px);
-    filter: drop-shadow(0 25px 25px #000000aa) drop-shadow(0 0 20px #ff9acb55);
-    pointer-events: none;
-}
-
-.card-inner .heart {
-    position: absolute;
-    bottom: 18px;
-    right: 22px;
-    font-size: 38px;
-    transform: translateZ(45px);
-    animation: heartbeat 1.6s infinite ease-in-out;
-    filter: drop-shadow(0 0 14px #ff9acb88);
-}
-
-.sticker {
-    position: absolute;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    white-space: nowrap;
-    box-shadow: 0 8px 18px #00000088;
-    animation: bob 3s infinite ease-in-out;
-    pointer-events: none;
-}
-
-.sticker.s1 {
-    top: 8%;
-    left: -22%;
-    background: var(--pink);
-    color: #1b1025;
-    transform: translateZ(90px) rotate(-10deg);
-}
-
-.sticker.s2 {
-    top: 46%;
-    right: -26%;
-    background: #0a0610;
-    color: var(--lavender);
-    border: 1px solid var(--lavender);
-    transform: translateZ(60px) rotate(8deg);
-    animation-delay: -1s;
-}
-
-.sticker.s3 {
-    bottom: 5%;
-    left: -14%;
-    background: var(--lavender);
-    color: #1b1025;
-    transform: translateZ(110px) rotate(-6deg);
-    animation-delay: -2s;
-}
-
-/* GENERAL SECTION */
-
-section {
-    padding: 90px 10%;
-}
-
-.section-label {
-    color: var(--pink);
-    font-size: 12px;
-    letter-spacing: 4px;
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-.section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(30px, 4vw, 43px);
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.section-title span {
-    color: var(--lavender);
-}
-
-/* ABOUT ME */
-
-.about {
-    background: linear-gradient(135deg, #191124, #21142d);
-    position: relative;
-    overflow: hidden;
-}
-
-.about::before {
-    content: "✧";
-    position: absolute;
-    top: 50px;
-    left: 5%;
-    color: var(--pink);
-    font-size: 80px;
-    opacity: .2;
-}
-
-.about-heading {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 40px;
-}
-
-.about-heading .section-title {
-    margin: 0;
-}
-
-/* JUMPING KUROMI */
-
-.jumping-kuromi {
-    width: 100px;
-    height: 115px;
-    animation: jump 1.5s infinite ease-in-out;
-    filter: drop-shadow(0 0 12px #bd83ed77);
-}
-
-.about-box {
-    max-width: 850px;
-    margin: auto;
-    padding: 40px;
-    background: #291a39;
-    border: 1px solid #8952ae;
-    border-radius: 25px;
-    text-align: center;
-    position: relative;
-    box-shadow: 0 15px 50px #00000033;
-}
-
-.about-box::before {
-    content: "ABOUT ME ♡";
-    position: absolute;
-    top: -14px;
-    left: 35px;
-    padding: 5px 16px;
-    background: #bd83ed;
-    color: #1b1025;
-    font-size: 11px;
-    font-weight: 700;
-    border-radius: 20px;
-}
-
-.about-box p {
-    color: #e0d2e8;
-    line-height: 2;
-    font-size: 15px;
-}
-
-/* MINI STATS */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    max-width: 850px;
-    margin: 30px auto 0;
-}
-
-.stat {
-    padding: 22px 10px;
-    text-align: center;
-    border: 1px solid #6d438b;
-    background: #1b1226;
-    border-radius: 18px;
-}
-
-.stat h3 {
-    color: var(--pink);
-    font-size: 25px;
-}
-
-.stat p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-/* EDUCATION TIMELINE */
-
-.education {
-    background: var(--black);
-}
-
-.timeline {
-    max-width: 800px;
-    margin: auto;
-    position: relative;
-    padding-left: 40px;
-}
-
-.timeline::before {
-    content: "";
-    position: absolute;
-    left: 11px;
-    top: 10px;
-    bottom: 10px;
-    width: 2px;
-    background: linear-gradient(var(--pink), var(--purple), transparent);
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 30px;
-    padding: 27px;
-    background: linear-gradient(120deg, #291a39, #1b1226);
-    border: 1px solid #70438f;
-    border-radius: 18px;
-    transition: .3s;
-}
-
-.timeline-item:hover {
-    transform: translateX(10px);
-    border-color: var(--pink);
-    box-shadow: 0 10px 30px #a75ce033;
-}
-
-.timeline-item::before {
-    content: "✦";
-    position: absolute;
-    left: -38px;
-    top: 28px;
-    color: var(--pink);
-    font-size: 23px;
-}
-
-.timeline-item small {
-    color: var(--pink);
-    letter-spacing: 2px;
-    font-size: 11px;
-}
-
-.timeline-item h3 {
-    font-size: 21px;
-    color: var(--lavender);
-    margin: 8px 0;
-}
-
-.timeline-item p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* EXPERIENCE */
-
-.experience {
-    background: #191124;
-}
-
-.experience-card {
-    max-width: 900px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 30px;
-    align-items: center;
-    padding: 35px;
-    border-radius: 25px;
-    border: 1px solid #8952ae;
-    background: linear-gradient(130deg, #39204e, #21152f);
-    box-shadow: 0 15px 40px #00000033;
-    transition: .3s;
-}
-
-.experience-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px #a75ce044;
-}
-
-.experience-icon {
-    height: 160px;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #bd83ed, #75429a);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 75px;
-}
-
-.experience-card small {
-    color: var(--pink);
-    letter-spacing: 2px;
-}
-
-.experience-card h3 {
-    color: var(--lavender);
-    font-size: 26px;
-    margin: 10px 0;
-}
-
-.experience-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.experience-badge {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 8px 18px;
-    border-radius: 20px;
-    background: #75429a;
-    color: white;
-    font-size: 12px;
-}
-
-/* CURRENT JOURNEY */
-
-.journey {
-    background:
-    radial-gradient(circle at 10% 50%, #43205e, transparent 45%),
-    #100b18;
-}
-
-.journey-box {
-    max-width: 850px;
-    margin: auto;
-    padding: 45px;
-    text-align: center;
-    border: 1px solid #a75ce0;
-    border-radius: 28px;
-    background: #21152fdd;
-    box-shadow: 0 0 40px #a75ce022;
-}
-
-.journey-box .big-icon {
-    font-size: 60px;
-    margin-bottom: 15px;
-}
-
-.journey-box h3 {
-    font-size: 25px;
-    color: var(--lavender);
-    margin-bottom: 15px;
-}
-
-.journey-box p {
-    color: var(--muted);
-    line-height: 2;
-    font-size: 14px;
-}
-
-/* SKILLS */
-
-.skills-section {
-    background: #191124;
-}
-
-.skill-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    max-width: 850px;
-    margin: auto;
-}
-
-.skill {
-    padding: 15px 25px;
-    background: linear-gradient(120deg, #342044, #21152f);
-    border: 1px solid #8853aa;
-    border-radius: 15px;
-    color: #ead5ff;
-    transition: .3s;
-    font-size: 14px;
-}
-
-.skill:hover {
-    transform: translateY(-7px) rotate(-2deg);
-    background: #a75ce0;
-    color: white;
-    box-shadow: 0 8px 25px #a75ce055;
-}
-
-/* CONTACT */
-
-.contact {
-    text-align: center;
-    background:
-    radial-gradient(circle at center, #47215f, transparent 65%),
-    #100b18;
-    padding: 100px 10%;
-    position: relative;
-}
-
-.contact h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(35px, 5vw, 55px);
-    color: var(--lavender);
-}
-
-.contact p {
-    color: var(--muted);
-    margin-top: 15px;
-    line-height: 1.8;
-}
-
-.contact .stars {
-    color: var(--pink);
-    font-size: 30px;
-    letter-spacing: 15px;
-    margin: 20px;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 25px;
-    text-align: center;
-    background: #0a0610;
-    color: #bba6cc;
-    font-size: 13px;
-}
-
-footer span {
-    color: var(--pink);
-}
-
-/* ============ EXTRA MAGIC ============ */
-
-/* scroll progress bar */
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--purple), var(--pink), var(--lavender));
-    transform-origin: left;
-    transform: scaleX(0);
-    z-index: 300;
-    box-shadow: 0 0 12px var(--pink);
-}
-
-/* twinkling sky overlay */
-.sky {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-.sky span {
-    position: absolute;
-    color: var(--lavender);
-    opacity: 0;
-    animation: twinkle 4s infinite ease-in-out;
-    text-shadow: 0 0 6px currentColor;
-}
-
-.sky span:nth-child(3n) { color: var(--pink); }
-
-/* glassy nav after scrolling */
-nav {
-    transition: background .4s, box-shadow .4s;
-}
-
-nav.scrolled {
-    background: #160f21cc;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 8px 30px #00000055;
-}
-
-.nav-links a {
-    position: relative;
-    padding: 4px 0;
-}
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 100%;
-    height: 2px;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--pink), var(--lavender));
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform .3s;
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-    transform: scaleX(1);
-}
-
-.nav-links a.active {
-    color: var(--pink);
-}
-
-/* shimmering name */
-.hero h1 span {
-    background: linear-gradient(90deg, var(--lavender), var(--pink), #ffffff, var(--lavender));
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: none;
-    filter: drop-shadow(0 0 18px #a75ce088);
-    animation: shimmer 6s linear infinite;
-}
-
-/* typing line */
-.typed-line {
-    font-size: 18px;
-    color: var(--muted);
-    margin: -8px 0 18px;
-    min-height: 28px;
-}
-
-.typed-line #typed {
-    color: var(--pink);
-    font-weight: 600;
-}
-
-.caret {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    margin-left: 3px;
-    vertical-align: -3px;
-    background: var(--pink);
-    animation: blink 1s steps(1) infinite;
-}
-
-/* hero card orbit */
-.orbit {
-    position: absolute;
-    width: 135%;
-    aspect-ratio: 1;
-    left: 50%;
-    top: 50%;
-    border: 1px dashed #ff9acb44;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: spin 22s linear infinite;
-    pointer-events: none;
-}
-
-.orbit i {
-    position: absolute;
-    font-style: normal;
-    font-size: 22px;
-    color: var(--pink);
-    text-shadow: 0 0 10px currentColor;
-}
-
-.orbit i:nth-child(1) { top: -13px; left: 50%; }
-.orbit i:nth-child(2) { bottom: 12%; left: 4%; color: var(--lavender); }
-.orbit i:nth-child(3) { bottom: 12%; right: 4%; }
-
-/* reveal on scroll (uses `translate` so it never fights hover transforms) */
-.reveal {
-    opacity: 0;
-    translate: 0 40px;
-    transition:
-        opacity .8s ease,
-        translate .8s cubic-bezier(.2, .8, .2, 1),
-        transform .3s, background .3s, box-shadow .3s,
-        border-color .3s, color .3s;
-}
-
-.reveal.in {
-    opacity: 1;
-    translate: none;
-}
-
-/* roaming jumping kuromi */
-.roam-kuromi {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 88px;
-    z-index: 150;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .4s;
-    will-change: transform;
-}
-
-.roam-kuromi.show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.roam-kuromi img {
-    display: block;
-    width: 100%;
-    transform-origin: 50% 100%;
-    filter: drop-shadow(0 6px 14px #bd83ed88);
-    scale: 0;
-    transition: scale .5s cubic-bezier(.3, 1.6, .5, 1);
-}
-
-.roam-kuromi.show img {
-    scale: 1;
-}
-
-.roam-kuromi:hover img {
-    filter: drop-shadow(0 6px 18px #ff9acbcc);
-}
-
-.bubble {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    margin-bottom: 8px;
-    padding: 7px 13px;
-    white-space: nowrap;
-    font-size: 12px;
-    font-weight: 600;
-    color: #1b1025;
-    background: var(--lavender);
-    border-radius: 14px;
-    box-shadow: 0 6px 20px #00000055;
-    transform: translateX(-50%) scale(0);
-    transform-origin: bottom center;
-    transition: transform .3s cubic-bezier(.3, 1.6, .5, 1);
-    pointer-events: none;
-}
-
-.bubble::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    margin-left: -6px;
-    border: 6px solid transparent;
-    border-top-color: var(--lavender);
-}
-
-.bubble.show {
-    transform: translateX(-50%) scale(1);
-}
-
-.roam-kuromi.edge-left .bubble { left: 0; transform: translateX(0) scale(0); transform-origin: bottom left; }
-.roam-kuromi.edge-left .bubble.show { transform: translateX(0) scale(1); }
-.roam-kuromi.edge-left .bubble::after { left: 24px; }
-.roam-kuromi.edge-right .bubble { left: auto; right: 0; transform: translateX(0) scale(0); transform-origin: bottom right; }
-.roam-kuromi.edge-right .bubble.show { transform: translateX(0) scale(1); }
-.roam-kuromi.edge-right .bubble::after { left: auto; right: 18px; }
-
-/* particles (sparkles, hearts, cursor trail) */
-.particle {
-    position: fixed;
-    pointer-events: none;
-    z-index: 400;
-    color: var(--pink);
-    text-shadow: 0 0 8px currentColor;
-    user-select: none;
-}
-
-/* back to top */
-.to-top {
-    position: fixed;
-    left: 22px;
-    bottom: 22px;
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--lavender);
-    border-radius: 50%;
-    background: #21152fdd;
-    color: var(--pink);
-    font-size: 20px;
-    cursor: pointer;
-    z-index: 140;
-    opacity: 0;
-    translate: 0 20px;
-    pointer-events: none;
-    transition: opacity .3s, translate .3s, background .3s, color .3s;
-    box-shadow: 0 0 20px #a75ce055;
-}
-
-.to-top.show {
-    opacity: 1;
-    translate: none;
-    pointer-events: auto;
-}
-
-.to-top:hover {
-    background: var(--pink);
-    color: #1b1025;
-}
-
-/* ============ 3D / PARALLAX / POOKIE LAYER ============ */
-
-/* section content sits above the floating parallax layers */
-section > :not(.hero-kuromi) {
-    position: relative;
-    z-index: 2;
-}
-
-/* heart cursor */
-@media (pointer: fine) {
-    body {
-        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-9.5-9.1C1.1 8.6 3.2 5 6.6 5c2 0 3.4 1.1 4.1 2.4h.6C12 6.1 13.4 5 15.4 5c3.4 0 5.5 3.6 4.1 6.9C19.5 16.4 12 21 12 21z' fill='%23ff9acb' stroke='%23100b18' stroke-width='1.5'/%3E%3C/svg%3E") 14 14, auto;
-    }
-}
-
-a, button, .card-inner, .nav-kuromi, .roam-kuromi {
-    cursor: pointer;
-}
-
-.nav-kuromi {
-    pointer-events: auto;
-}
-
-/* mouse spotlight */
-.spotlight {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    background: radial-gradient(520px circle at var(--mx, -999px) var(--my, -999px), #b067ff22, transparent 60%);
-}
-
-@media (pointer: coarse) {
-    .spotlight { display: none; }
-}
-
-/* floating parallax goodies */
-.floaties {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-}
-
-.floaty {
-    position: absolute;
-    top: 0;
-    color: var(--pink);
-    will-change: transform;
-    animation: sway 5s infinite ease-in-out;
-    text-shadow: 0 0 10px #ff9acb66;
-}
-
-.floaty img {
-    display: block;
-}
-
-/* loader */
-.loader {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    background: radial-gradient(circle, #2a1838, #100b18 70%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    transition: opacity .6s, visibility .6s;
-    animation: loaderFallback .6s 5s forwards;
-}
-
-.loader.done {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.loader img {
-    width: 110px;
-    transform-origin: 50% 100%;
-    animation: loaderHop .7s infinite ease-in-out;
-    filter: drop-shadow(0 0 25px #ff9acb88);
-}
-
-.loader p {
-    color: var(--lavender);
-    letter-spacing: 3px;
-    font-size: 13px;
-}
-
-.loader-bar {
-    width: 160px;
-    height: 6px;
-    border-radius: 6px;
-    background: #ffffff14;
-    overflow: hidden;
-}
-
-.loader-bar i {
-    display: block;
-    width: 40%;
-    height: 100%;
-    border-radius: 6px;
-    background: linear-gradient(90deg, var(--pink), var(--lavender));
-    animation: loadSlide 1s infinite ease-in-out;
-}
-
-/* crossing scroll-reactive ribbons */
-.ribbons {
-    position: relative;
-    z-index: 3;
-    height: 150px;
-    overflow: hidden;
-    background: #100b18;
-}
-
-.ribbon {
-    position: absolute;
-    left: -5%;
-    top: 50%;
-    width: 110%;
-    margin-top: -22px;
-    padding: 12px 0;
-    white-space: nowrap;
-    overflow: hidden;
-    font-weight: 800;
-    font-size: 15px;
-    letter-spacing: 3px;
-}
-
-.ribbon-pink {
-    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--pink));
-    color: #1b1025;
-    rotate: -3deg;
-    box-shadow: 0 10px 30px #ff9acb44;
-    z-index: 2;
-}
-
-.ribbon-dark {
-    background: #0a0610;
-    color: var(--lavender);
-    border-block: 1px dashed #ff9acb66;
-    rotate: 3deg;
-}
-
-.ribbon-track {
-    display: inline-flex;
-    gap: 42px;
-    will-change: transform;
-}
-
-/* tilt cards with glare */
-.tilt {
-    position: relative;
-    transform-style: preserve-3d;
-}
-
-.tilt::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff26, transparent 60%);
-    opacity: 0;
-    transition: opacity .3s;
-    pointer-events: none;
-}
-
-.tilt:hover::after {
-    opacity: 1;
-}
-
-/* wavy pookie underline on titles */
-.section-title span {
-    text-decoration: underline wavy #ff9acb88;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 12px;
-}
-
-/* toast */
-.toast {
-    position: fixed;
-    left: 50%;
-    bottom: 28px;
-    z-index: 500;
-    padding: 12px 22px;
-    border-radius: 30px;
-    background: linear-gradient(100deg, var(--pink), var(--lavender));
-    color: #1b1025;
-    font-weight: 700;
-    font-size: 14px;
-    box-shadow: 0 10px 30px #ff9acb55;
-    translate: -50% 140px;
-    transition: translate .45s cubic-bezier(.3, 1.5, .5, 1);
-    pointer-events: none;
-    white-space: nowrap;
-}
-
-.toast.show {
-    translate: -50% 0;
-}
-
-/* bats + kuromi rain */
-.bat {
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 5;
-    font-size: 28px;
-    pointer-events: none;
-    filter: drop-shadow(0 0 8px #a75ce0);
-}
-
-.rain {
-    position: fixed;
-    top: 0;
-    z-index: 350;
-    pointer-events: none;
-    filter: drop-shadow(0 6px 12px #00000088);
-}
-
-.secret-hint {
-    display: block;
-    margin-top: 8px;
-    font-size: 11px;
-    color: #8f7aa3;
-}
-
-.secret-hint b {
-    color: var(--pink);
-}
-
-/* ANIMATIONS */
-
-@keyframes twinkle {
-    0%, 100% { opacity: 0; transform: scale(.6); }
-    50% { opacity: .75; transform: scale(1); }
-}
-
-@keyframes shimmer {
-    to { background-position: 300% 0; }
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-@keyframes heartbeat {
-    0%, 100% { scale: 1; }
-    15% { scale: 1.18; }
-    30% { scale: 1; }
-    45% { scale: 1.12; }
-}
-
-@keyframes bob {
-    50% { translate: 0 -7px; }
-}
-
-@keyframes sway {
-    50% { rotate: 14deg; }
-}
-
-@keyframes loaderHop {
-    0%, 100% { transform: translateY(0) scale(1.08, .92); }
-    50% { transform: translateY(-30px) scale(.95, 1.05); }
-}
-
-@keyframes loadSlide {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(260%); }
-}
-
-@keyframes loaderFallback {
-    to { opacity: 0; visibility: hidden; }
-}
-
-@keyframes spin {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-17px); }
-}
-
-@keyframes jump {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    45% { transform: translateY(-23px) rotate(5deg); }
-    65% { transform: translateY(-10px) rotate(-3deg); }
-}
-
-@keyframes navBounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-7px); }
-}
-
-@keyframes slideIn {
-    from { opacity: 0; transform: translateX(-35px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 750px) {
-
-    nav {
-        height: auto;
-        min-height: 120px;
-        flex-direction: column;
-        justify-content: flex-end;
-        gap: 17px;
-        padding: 35px 10px 15px;
-    }
-
-    .nav-kuromi {
-        width: 65px;
-        height: 75px;
-        top: -15px;
-    }
-
-    .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 13px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 70px 7%;
-    }
-
-    .hero-kuromi {
-        width: 320px;
-        height: 350px;
-        left: 50%;
-        top: 8%;
-        opacity: .22;
-    }
-
-    .hero-card {
-        width: 210px;
-        height: 240px;
-    }
-
-    section {
-        padding: 70px 7%;
-    }
-
-    .about-heading {
-        gap: 5px;
-    }
-
-    .jumping-kuromi {
-        width: 70px;
-        height: 85px;
-    }
-
-    .about-box {
-        padding: 30px 20px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .experience-card {
-        grid-template-columns: 1fr;
-    }
-
-    .experience-icon {
-        height: 130px;
-    }
-
-    .timeline {
-        padding-left: 30px;
-    }
-
-    .timeline-item::before {
-        left: -30px;
-    }
-
-    .journey-box {
-        padding: 30px 20px;
-    }
-
-    .roam-kuromi {
-        width: 64px;
-    }
-
-    .sticker {
-        font-size: 9px;
-        padding: 5px 9px;
-    }
-
-    .ribbons {
-        height: 120px;
-    }
-
-    .ribbon {
-        font-size: 12px;
-    }
-
-    .toast {
-        font-size: 12px;
-    }
-
-    .typed-line {
-        font-size: 15px;
-    }
-
-    .to-top {
-        left: 14px;
-        bottom: 14px;
-        width: 42px;
-        height: 42px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-</style>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/effects.css">
+<script type="module" src="js/main.js"></script>
+<script>
+/* if ES modules can't run (e.g. Chrome blocks them on file://), keep the static site and say why */
+setTimeout(function () {
+    if (window.__aimanBooted) return;
+    document.documentElement.classList.add('no-modules');
+}, 2500);
+</script>
 </head>
 
 <body>
 
+<a class="skip-link" href="#main">skip to content ♡</a>
+
 <div class="loader" aria-hidden="true">
-    <img src="kuromi.png" alt="">
-    <p>loading cuteness… ♡</p>
+    <img src="kuromi.png" alt="" width="110" height="128">
+    <p class="loader-line">loading cuteness… ♡</p>
     <div class="loader-bar"><i></i></div>
 </div>
 
-<div class="scroll-progress"></div>
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="sky" aria-hidden="true"></div>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="floaties" aria-hidden="true"></div>
-<div class="toast" role="status"></div>
+<div class="particles" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
 
-<!-- ROAMING KUROMI (jumps around as you scroll, click her!) -->
-<div class="roam-kuromi" aria-hidden="true" title="Click me!">
-    <div class="bubble"></div>
-    <img src="kuromi.png" alt="">
-</div>
+<!-- ROAMING KUROMI: a real button, so keyboard users can catch her too -->
+<button class="roam-kuromi" type="button" aria-label="catch kuromi ♡">
+    <span class="bubble" aria-hidden="true"></span>
+    <img src="kuromi.png" alt="" width="88" height="102">
+</button>
 
-<button class="to-top" aria-label="Back to top">♡</button>
+<button class="to-top" type="button" aria-label="back to top">♡</button>
 
 <!-- NAVIGATION -->
+<header class="site-nav">
+    <a class="logo" href="#intro" aria-label="aiman, back to the top">AIMAN<span aria-hidden="true">♡</span></a>
 
-<nav>
+    <button class="nav-kuromi" type="button" aria-label="kuromi party (easter egg)">
+        <img src="kuromi.png" alt="" width="85" height="100">
+    </button>
 
-    <div class="logo">AIMAN<span>♡</span></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span aria-hidden="true">🎀</span> menu
+    </button>
 
-    <img class="nav-kuromi" src="kuromi.png" alt="Kuromi">
+    <nav aria-label="sections">
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#intro">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#learning">Learning</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <div class="nav-links">
-        <a href="#intro">Home</a>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-    </div>
-
-</nav>
-
+<main id="main">
 
 <!-- HERO -->
+<section class="hero" id="intro" aria-labelledby="hero-title">
 
-<section class="hero" id="intro">
-
-    <img class="hero-kuromi" src="kuromi.png" alt="Kuromi">
+    <img class="hero-kuromi" src="kuromi.png" alt="" aria-hidden="true">
 
     <div class="hero-text">
+        <p class="tag">✦ WELCOME TO MY LITTLE WORLD ✦</p>
 
-        <div class="tag">
-            ✦ WELCOME TO MY LITTLE WORLD ✦
-        </div>
+        <h1 id="hero-title">Hi, I'm <span class="name">Aiman Malik</span></h1>
 
-        <h1>
-            Hi, I'm <span>Aiman Malik</span>
-        </h1>
-
-        <div class="typed-line">
-            I'm <span id="typed">a curious student ✦</span><span class="caret"></span>
-        </div>
-
-        <p>
-            A 19-year-old student, passionate learner and
-            aspiring computer scientist. I believe in
-            creativity, continuous learning and turning
-            ideas into something meaningful.
-
-            Welcome to my personal portfolio!
+        <p class="typed-line">
+            I'm <span id="typed">a curious student ✦</span><span class="caret" aria-hidden="true"></span>
         </p>
 
-        <a href="#about" class="button">
-            Discover My World ♡
-        </a>
+        <p class="hero-intro">
+            a 19-year-old computer science student, part-time chalk-dust
+            veteran and full-time pookie. this is my little corner of the
+            internet: poke things, most of them poke back ✧
+        </p>
 
+        <a href="#about" class="button">Discover My World ♡</a>
     </div>
 
     <div class="hero-card">
-        <div class="card-inner" title="Click me ♡">
-            <div class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></div>
-            <img class="card-kuromi" src="kuromi.png" alt="Kuromi">
-            <span class="heart">🖤</span>
-            <div class="sticker s1">certified pookie 🎀</div>
-            <div class="sticker s2">little devil ✦</div>
-            <div class="sticker s3">C++ era 💻</div>
-        </div>
+        <button class="card-inner" type="button" aria-label="flip the kuromi card">
+            <span class="orbit" aria-hidden="true"><i>✦</i><i>♡</i><i>✧</i></span>
+            <img class="card-kuromi" src="kuromi.png" alt="" width="216" height="250">
+            <span class="heart" aria-hidden="true">🖤</span>
+            <span class="sticker s1" aria-hidden="true">certified pookie 🎀</span>
+            <span class="sticker s2" aria-hidden="true">little devil ✦</span>
+            <span class="sticker s3" aria-hidden="true">C++ era 💻</span>
+        </button>
     </div>
 
 </section>
@@ -1457,231 +115,123 @@ a, button, .card-inner, .nav-kuromi, .roam-kuromi {
     <div class="ribbon ribbon-pink"><div class="ribbon-track"></div></div>
 </div>
 
+<!-- ABOUT: who she is (not where she studies; that's the flipbook's job) -->
+<section class="about" id="about" aria-labelledby="about-title">
 
-<!-- ABOUT ME -->
-
-<section class="about" id="about">
-
-    <div class="section-label">A LITTLE ABOUT MYSELF</div>
+    <p class="section-label">A LITTLE ABOUT MYSELF</p>
 
     <div class="about-heading">
-
-        <h2 class="section-title">
-            Get To Know <span>Me</span>
-        </h2>
-
-        <!-- JUMPING KUROMI BESIDE ABOUT ME -->
-        <img class="jumping-kuromi" src="kuromi.png" alt="Kuromi">
-
+        <h2 class="section-title" id="about-title">Get To Know <span>Me</span></h2>
+        <img class="jumping-kuromi" src="kuromi.png" alt="" aria-hidden="true" width="100" height="115">
     </div>
 
-    <div class="about-box">
-
+    <div class="about-box" data-tilt-scroll>
         <p>
-            Hey! I'm Aiman Malik, a 19-year-old student
-            who loves learning, exploring new ideas and
-            discovering creative ways to express myself.
-
-            I have completed my Matriculation and FSc from
-            Islamabad College for Girls, F-6/2, Islamabad.
-            I also have approximately two years of teaching
-            experience, which has helped me develop confidence,
-            patience and communication skills.
-
-            Currently, I'm beginning an exciting new chapter
-            as a first-semester BS Computer Science student
-            at Air University, Islamabad.
-
-            I'm passionate about personal growth, technology
-            and building a future full of possibilities.
+            hey, i'm aiman ♡ for about two years i was the one at the front
+            of the room, explaining things until they finally clicked. now
+            i'm on the other side of the desk again, asking the questions,
+            learning how computers think and why my code doesn't (yet).
         </p>
-
+        <p>
+            i love learning, growing a little every day and finding creative
+            ways to say things. this site is my sketchbook. scroll slowly, click
+            things, and say hi to the little devil who follows you around 🖤
+        </p>
     </div>
 
     <div class="stats">
-
-        <div class="stat">
-            <h3>19</h3>
-            <p>Years Old</p>
-        </div>
-
-        <div class="stat">
-            <h3>02+</h3>
-            <p>Years Teaching</p>
-        </div>
-
-        <div class="stat">
-            <h3>01st</h3>
-            <p>BSCS Semester</p>
-        </div>
-
+        <div class="stat"><h3>19</h3><p>Years Old</p></div>
+        <div class="stat"><h3>02+</h3><p>Years Teaching</p></div>
+        <div class="stat"><h3>01st</h3><p>BSCS Semester</p></div>
     </div>
 
 </section>
 
+<!-- EDUCATION: the only place the school facts live -->
+<section class="education" id="education" aria-labelledby="edu-title">
 
-<!-- EDUCATION -->
+    <p class="section-label">MY ACADEMIC BACKGROUND</p>
+    <h2 class="section-title" id="edu-title">The Journey Of <span>Learning</span></h2>
 
-<section class="education" id="education">
-
-    <div class="section-label">MY ACADEMIC BACKGROUND</div>
-
-    <h2 class="section-title">
-        The Journey Of <span>Learning</span>
-    </h2>
-
-    <div class="timeline">
-
-        <div class="timeline-item">
-
+    <ol class="timeline" data-tilt-scroll>
+        <li class="timeline-item">
             <small>01 / MATRICULATION</small>
-
             <h3>Matriculation 🎓</h3>
-
-            <p>
-                Completed my Matriculation from
-                Islamabad College for Girls (ICG),
-                F-6/2, Islamabad.
-            </p>
-
-        </div>
-
-        <div class="timeline-item">
-
+            <p>Islamabad College for Girls (ICG), F-6/2, Islamabad. where the whole story starts ✦</p>
+        </li>
+        <li class="timeline-item">
             <small>02 / INTERMEDIATE</small>
-
             <h3>Intermediate (FSc) 📚</h3>
-
-            <p>
-                Successfully completed my FSc education
-                from Islamabad College for Girls (ICG),
-                F-6/2, Islamabad.
-            </p>
-
-        </div>
-
-        <div class="timeline-item">
-
-            <small>03 / CURRENT EDUCATION</small>
-
+            <p>also at ICG, F-6/2: same halls, bigger books ✧</p>
+        </li>
+        <li class="timeline-item">
+            <small>03 / NOW</small>
             <h3>BS Computer Science 💻</h3>
-
-            <p>
-                Currently pursuing BSCS at Air University,
-                Islamabad. First semester student exploring
-                programming and the world of technology.
-            </p>
-
-        </div>
-
-    </div>
+            <p>Air University, Islamabad: semester 01. loops, logic and my first real lines of C++.</p>
+        </li>
+    </ol>
 
 </section>
-
 
 <!-- EXPERIENCE -->
+<section class="experience" id="experience" aria-labelledby="exp-title">
 
-<section class="experience" id="experience">
+    <p class="section-label">WHAT I HAVE DONE</p>
+    <h2 class="section-title" id="exp-title">My <span>Experience</span></h2>
 
-    <div class="section-label">WHAT I HAVE DONE</div>
-
-    <h2 class="section-title">
-        My <span>Experience</span>
-    </h2>
-
-    <div class="experience-card">
-
-        <div class="experience-icon">
-            👩🏻‍🏫
-        </div>
-
+    <div class="experience-card" data-tilt-scroll>
+        <div class="experience-icon" aria-hidden="true">👩🏻‍🏫</div>
         <div>
-
-            <small>PROFESSIONAL EXPERIENCE</small>
-
-            <h3>Teaching Experience</h3>
-
+            <small>TEACHING</small>
+            <h3>Two years at the front of the room</h3>
             <p>
-                I have approximately two years of teaching
-                experience. This journey has taught me how
-                to communicate effectively, explain concepts,
-                manage responsibilities and work patiently
-                with students.
-
-                It has also helped me become more confident
-                and develop valuable leadership skills.
+                about two years of teaching taught me to communicate clearly,
+                explain one idea three different ways, manage responsibilities
+                and stay patient. it also gave me confidence and a little
+                leadership energy ✦
             </p>
-
-            <div class="experience-badge">
-                ✦ 2 Years Of Experience
-            </div>
-
+            <div class="experience-badge">✦ ~2 Years Of Experience</div>
         </div>
-
     </div>
 
 </section>
 
+<!-- LEARNING: replaces "current journey"; becomes the C++ playground -->
+<section class="learning" id="learning" aria-labelledby="learn-title">
 
-<!-- CURRENT JOURNEY -->
+    <p class="section-label">WHAT I'M LEARNING RIGHT NOW</p>
+    <h2 class="section-title" id="learn-title">My <span>C++ Era</span></h2>
 
-<section class="journey">
-
-    <div class="section-label">THE NEXT CHAPTER</div>
-
-    <h2 class="section-title">
-        My <span>Current Journey</span>
-    </h2>
-
-    <div class="journey-box">
-
-        <div class="big-icon">💻</div>
-
-        <h3>Future Computer Scientist</h3>
-
+    <div class="journey-box" data-tilt-scroll>
+        <div class="big-icon" aria-hidden="true">💻</div>
+        <h3>programming fundamentals, one semicolon at a time</h3>
         <p>
-            Currently studying BS Computer Science
-            at Air University, Islamabad.
-
-            As a first-semester student, I am exploring
-            programming fundamentals, learning C++ and
-            developing my understanding of computer science.
-
-            I look forward to gaining new knowledge,
-            improving my skills and creating meaningful
-            projects throughout my university journey.
+            variables, loops, functions, structs, and the eternal fight with
+            a missing <code>;</code>. no big projects yet, just a lot of tiny
+            programs that finally run ✧
         </p>
-
     </div>
 
 </section>
-
 
 <!-- SKILLS -->
+<section class="skills-section" id="skills" aria-labelledby="skills-title">
 
-<section class="skills-section" id="skills">
+    <p class="section-label">WHAT MAKES ME ME</p>
+    <h2 class="section-title" id="skills-title">My <span>Superpowers</span></h2>
 
-    <div class="section-label">WHAT MAKES ME ME</div>
-
-    <h2 class="section-title">
-        My <span>Superpowers</span>
-    </h2>
-
-    <div class="skill-grid">
-
-        <div class="skill">♡ Communication</div>
-        <div class="skill">✦ Teaching</div>
-        <div class="skill">♡ Time Management</div>
-        <div class="skill">✦ Teamwork</div>
-        <div class="skill">♡ Creativity</div>
-        <div class="skill">✦ Problem Solving</div>
-        <div class="skill">♡ C++ Learning</div>
-        <div class="skill">✦ Adaptability</div>
-
-    </div>
+    <ul class="skill-grid" data-tilt-scroll>
+        <li class="skill">♡ Communication</li>
+        <li class="skill">✦ Teaching</li>
+        <li class="skill">♡ Time Management</li>
+        <li class="skill">✦ Teamwork</li>
+        <li class="skill">♡ Creativity</li>
+        <li class="skill">✦ Problem Solving</li>
+        <li class="skill">♡ C++ Learning</li>
+        <li class="skill">✦ Adaptability</li>
+    </ul>
 
 </section>
-
 
 <div class="ribbons" aria-hidden="true">
     <div class="ribbon ribbon-pink"><div class="ribbon-track"></div></div>
@@ -1689,574 +239,37 @@ a, button, .card-inner, .nav-kuromi, .roam-kuromi {
 </div>
 
 <!-- CONTACT -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
 
-<section class="contact" id="contact">
+    <div class="stars" aria-hidden="true">✦ ♡ ✧</div>
+    <p class="section-label">THANK YOU FOR STOPPING BY</p>
+    <h2 id="contact-title">Let's Create Something<br>Beautiful Together!</h2>
+    <p>every great journey starts with a little courage and a big dream.</p>
 
-    <div class="stars">✦ ♡ ✧</div>
-
-    <div class="section-label">
-        THANK YOU FOR STOPPING BY
+    <div class="contact-links">
+        <a href="mailto:aimanmalik4400@gmail.com" class="button" aria-label="email aiman at aimanmalik4400@gmail.com">Say Hello ♡</a>
+        <a href="https://www.instagram.com/aim.an9110/" class="button ghost" target="_blank" rel="noopener" aria-label="aiman on instagram, @aim.an9110 (opens in a new tab)">instagram @aim.an9110 ✦</a>
     </div>
+    <p class="contact-plain">aimanmalik4400@gmail.com</p>
 
-    <h2>Let's Create Something<br>Beautiful Together!</h2>
-
-    <p>
-        Every great journey starts with a little courage
-        and a big dream.
-    </p>
-
-    <a href="mailto:your-email@example.com" class="button">
-        Say Hello ♡
-    </a>
-
-    <div class="stars">✧ 🖤 ✦</div>
+    <div class="stars" aria-hidden="true">✧ 🖤 ✦</div>
 
 </section>
 
+</main>
 
 <!-- FOOTER -->
-
-<footer>
-    Designed with <span>♥</span> by Aiman Malik |
-    © 2026 All Rights Reserved.
-    <span class="secret-hint">psst… type <b>kuromi</b> or click the little one in the navbar ♡</span>
+<footer class="site-footer">
+    <p>Designed with <span aria-hidden="true">♥</span><span class="sr-only">love</span> by Aiman Malik · © 2026</p>
+    <p class="footer-links">
+        <a href="mailto:aimanmalik4400@gmail.com" aria-label="email aiman">aimanmalik4400@gmail.com</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.instagram.com/aim.an9110/" target="_blank" rel="noopener" aria-label="aiman on instagram (opens in a new tab)">@aim.an9110</a>
+    </p>
+    <p class="secret-hint">psst… type <b>kuromi</b> or click the little one in the navbar ♡</p>
 </footer>
 
-<script>
-(() => {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const finePointer = matchMedia('(pointer: fine)').matches;
-    const rand = (a, b) => a + Math.random() * (b - a);
-    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    const $ = s => document.querySelector(s);
-    const $$ = s => [...document.querySelectorAll(s)];
-    const PINK = '#ff9acb', LAV = '#d7a7ff';
-
-    /* ---------- loader ---------- */
-    const loader = $('.loader');
-    const hideLoader = () => {
-        if (!loader) return;
-        loader.classList.add('done');
-        setTimeout(() => loader.remove(), 800);
-    };
-    if (reduce) hideLoader();
-    else {
-        const t0 = performance.now();
-        const go = () => setTimeout(hideLoader, Math.max(0, 1200 - (performance.now() - t0)));
-        document.readyState === 'complete' ? go() : addEventListener('load', go);
-    }
-
-    /* ---------- particles, bursts, toast ---------- */
-    function particle(x, y, ch, dx, dy, dur = 900, size = 14, color) {
-        const p = document.createElement('span');
-        p.className = 'particle';
-        p.textContent = ch;
-        p.style.left = x + 'px';
-        p.style.top = y + 'px';
-        p.style.fontSize = size + 'px';
-        if (color) p.style.color = color;
-        document.body.appendChild(p);
-        p.animate([
-            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
-            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)`, opacity: 0 }
-        ], { duration: dur, easing: 'cubic-bezier(.2, .7, .3, 1)' }).onfinish = () => p.remove();
-    }
-
-    function burst(x, y, n = 10, glyphs = ['♡', '✦', '🖤', '♡', '✧'], min = 40, max = 90) {
-        for (let i = 0; i < n; i++) {
-            const ang = (i / n) * Math.PI * 2 + rand(-0.2, 0.2);
-            const r = rand(min, max);
-            particle(x, y, pick(glyphs), Math.cos(ang) * r, Math.sin(ang) * r,
-                rand(800, 1200), rand(11, 20), i % 2 ? PINK : LAV);
-        }
-    }
-
-    const toastEl = $('.toast');
-    let toastTimer;
-    function toast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
-    }
-
-    /* ---------- twinkling sky ---------- */
-    const sky = $('.sky');
-    const skyGlyphs = ['✦', '✧', '•', '•', '•', '♡'];
-    for (let i = 0; i < 40; i++) {
-        const s = document.createElement('span');
-        s.textContent = pick(skyGlyphs);
-        s.style.left = rand(0, 100) + '%';
-        s.style.top = rand(0, 100) + '%';
-        s.style.fontSize = rand(6, 15) + 'px';
-        s.style.animationDelay = rand(0, 5) + 's';
-        s.style.animationDuration = rand(2.5, 6) + 's';
-        sky.appendChild(s);
-    }
-
-    /* ---------- floating parallax goodies (depth-of-field) ---------- */
-    const floatWrap = $('.floaties');
-    const floaties = [];
-    if (!reduce) {
-        const count = innerWidth < 750 ? 10 : 18;
-        const goodies = ['🦇', '💀', '🎀', '♡', '✦', '🖤', '💜', '🌙', '✧', '♡'];
-        for (let i = 0; i < count; i++) {
-            const d = rand(0.15, 1);
-            const el = document.createElement('div');
-            el.className = 'floaty';
-            if (i % 6 === 0) {
-                const im = new Image();
-                im.src = 'kuromi.png';
-                im.alt = '';
-                im.style.width = (26 + d * 46) + 'px';
-                el.appendChild(im);
-            } else {
-                el.textContent = pick(goodies);
-                el.style.fontSize = (12 + d * 26) + 'px';
-            }
-            el.style.left = rand(2, 94) + '%';
-            el.style.opacity = (0.22 + d * 0.5).toFixed(2);
-            if (d < 0.45) el.style.filter = `blur(${((0.45 - d) * 5).toFixed(1)}px)`;
-            el.style.animationDelay = -rand(0, 5) + 's';
-            el.style.animationDuration = rand(4, 7) + 's';
-            floatWrap.appendChild(el);
-            floaties.push({ el, d, base: rand(0, innerHeight + 300) });
-        }
-    }
-
-    /* ---------- crossing ribbons ---------- */
-    const ribbonWords = ['✦ CURIOUS STUDENT', '♡ FUTURE COMPUTER SCIENTIST', '💀 LITTLE DEVIL ENERGY',
-        '🎀 CERTIFIED POOKIE', '✧ C++ ERA', '🖤 PATIENT TEACHER', '🦇 GOTH GIRL CODING'];
-    const tracks = $$('.ribbon-track');
-    tracks.forEach((t, i) => {
-        const words = i % 2 ? [...ribbonWords].reverse() : ribbonWords;
-        const set = Array(3).fill(words.map(w => `<span>${w}</span>`).join('')).join('');
-        t.innerHTML = set + set;
-    });
-    let halves = [];
-    const ribbonOff = tracks.map(() => 0);
-    const measure = () => { halves = tracks.map(t => t.scrollWidth / 2); };
-    measure();
-    addEventListener('load', measure);
-    if (document.fonts) document.fonts.ready.then(measure);
-
-    /* ---------- progress bar, glassy nav, back-to-top ---------- */
-    const bar = $('.scroll-progress');
-    const nav = $('nav');
-    const toTop = $('.to-top');
-    function onScrollUI() {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-        nav.classList.toggle('scrolled', scrollY > 20);
-        toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
-    }
-    addEventListener('scroll', onScrollUI, { passive: true });
-    onScrollUI();
-    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-
-    /* ---------- pointer tracking + spotlight ---------- */
-    let mx = 0.5, my = 0.5, smx = 0.5, smy = 0.5;
-    const rootStyle = document.documentElement.style;
-    addEventListener('pointermove', e => {
-        mx = e.clientX / innerWidth;
-        my = e.clientY / innerHeight;
-        rootStyle.setProperty('--mx', e.clientX + 'px');
-        rootStyle.setProperty('--my', e.clientY + 'px');
-    }, { passive: true });
-
-    /* ---------- main 3D / parallax loop ---------- */
-    const hero = $('.hero');
-    const heroText = $('.hero-text');
-    const heroCard = $('.hero-card');
-    const cardInner = $('.card-inner');
-    const heroK = $('.hero-kuromi');
-    const scroll3d = $$('.about-box, .stats, .timeline, .experience-card, .journey-box, .skill-grid');
-    let lastScroll = scrollY, vel = 0, flipStart = -1;
-
-    function frame(now) {
-        const sy = scrollY;
-        const vh = innerHeight;
-
-        /* reads first (avoid layout thrash) */
-        const rects = scroll3d.map(el => el.getBoundingClientRect());
-
-        vel += ((sy - lastScroll) - vel) * 0.15;
-        lastScroll = sy;
-        smx += (mx - smx) * 0.08;
-        smy += (my - smy) * 0.08;
-        const ox = smx - 0.5, oy = smy - 0.5;
-
-        /* hero: mouse parallax + 3D scroll-out */
-        if (sy < vh * 1.6) {
-            const hp = clamp(sy / vh, 0, 1.5);
-            heroText.style.translate = `${(ox * -24).toFixed(1)}px ${(oy * -18 + sy * 0.25).toFixed(1)}px`;
-            heroText.style.opacity = clamp(1 - hp * 1.1, 0, 1).toFixed(3);
-            heroK.style.translate = `${(ox * 50).toFixed(1)}px ${(oy * 35 + sy * 0.45).toFixed(1)}px`;
-            heroCard.style.translate = `${(ox * 30).toFixed(1)}px ${(oy * 30 - sy * 0.12).toFixed(1)}px`;
-            let flip = 0;
-            if (flipStart >= 0) {
-                const t = Math.min((now - flipStart) / 900, 1);
-                flip = (1 - Math.pow(1 - t, 3)) * 360;
-                if (t >= 1) flipStart = -1;
-            }
-            cardInner.style.transform =
-                `rotateX(${(-oy * 24 + hp * 30).toFixed(2)}deg) rotateY(${(ox * 30 + flip).toFixed(2)}deg)`;
-            cardInner.style.setProperty('--gx', (smx * 100).toFixed(1) + '%');
-            cardInner.style.setProperty('--gy', (smy * 100).toFixed(1) + '%');
-        }
-
-        /* sections tilt in 3D as they scroll through the viewport */
-        scroll3d.forEach((el, i) => {
-            const r = rects[i];
-            if (r.bottom < -200 || r.top > vh + 200) return;
-            const p = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-            el.style.transform =
-                `perspective(1100px) rotateX(${(p * 14).toFixed(2)}deg) scale(${(1 - Math.abs(p) * 0.08).toFixed(3)})`;
-        });
-
-        /* floaties drift at different depths */
-        const H = vh + 300;
-        for (const f of floaties) {
-            const y = (((f.base - sy * f.d * 0.9) % H) + H) % H - 150;
-            f.el.style.transform =
-                `translate3d(${(ox * -60 * f.d).toFixed(1)}px, ${(y + oy * -40 * f.d).toFixed(1)}px, 0)`;
-        }
-
-        /* ribbons speed up with scroll velocity */
-        tracks.forEach((t, i) => {
-            const half = halves[i];
-            if (!half) return;
-            const dir = i % 2 ? 1 : -1;
-            const sign = vel < -0.5 ? -1 : 1;
-            let off = ribbonOff[i] + dir * sign * (0.6 + Math.abs(vel) * 0.35);
-            off = ((off % half) + half) % half - half;
-            ribbonOff[i] = off;
-            t.style.transform = `translateX(${off.toFixed(1)}px)`;
-        });
-
-        requestAnimationFrame(frame);
-    }
-    if (!reduce) requestAnimationFrame(frame);
-
-    cardInner.addEventListener('click', () => {
-        const r = cardInner.getBoundingClientRect();
-        burst(r.left + r.width / 2, r.top + r.height / 2, 14, ['♡', '🖤', '🎀', '✦'], 60, 140);
-        if (!reduce) flipStart = performance.now();
-        toast(pick(['pookie mode: ON 🎀', 'you found a cutie ♡', 'boo! 💀', 'certified pookie 🖤']));
-    });
-
-    /* ---------- tilt cards with glare ---------- */
-    if (finePointer && !reduce) {
-        $$('.stat, .timeline-item, .skill').forEach(el => {
-            el.classList.add('tilt');
-            el.addEventListener('pointermove', e => {
-                const r = el.getBoundingClientRect();
-                const x = (e.clientX - r.left) / r.width;
-                const y = (e.clientY - r.top) / r.height;
-                el.style.transform =
-                    `perspective(700px) rotateX(${((0.5 - y) * 16).toFixed(2)}deg) rotateY(${((x - 0.5) * 18).toFixed(2)}deg) scale(1.05)`;
-                el.style.setProperty('--gx', x * 100 + '%');
-                el.style.setProperty('--gy', y * 100 + '%');
-            });
-            el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-        });
-        $$('.skill').forEach(el => el.addEventListener('pointerenter', e => {
-            particle(e.clientX, e.clientY, pick(['♡', '✦', '💀', '🎀']), rand(-20, 20), -50, 900, 16, PINK);
-        }));
-
-        /* magnetic buttons */
-        $$('.button, .to-top').forEach(el => {
-            el.addEventListener('pointermove', e => {
-                const r = el.getBoundingClientRect();
-                el.style.translate =
-                    `${((e.clientX - r.left - r.width / 2) * 0.3).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.4).toFixed(1)}px`;
-            });
-            el.addEventListener('pointerleave', () => { el.style.translate = ''; });
-        });
-    }
-
-    /* ---------- typing effect ---------- */
-    const typed = $('#typed');
-    const words = ['a curious student ✦', 'a big dreamer ♡', 'a future computer scientist',
-        'a patient teacher ✧', 'a certified pookie 🎀', 'learning C++ every day'];
-    if (!reduce) {
-        let w = 0, i = 0, deleting = false;
-        (function tick() {
-            const chars = Array.from(words[w]);
-            i += deleting ? -1 : 1;
-            typed.textContent = chars.slice(0, i).join('');
-            let delay = deleting ? 35 : 75;
-            if (!deleting && i === chars.length) { deleting = true; delay = 1700; }
-            else if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
-            setTimeout(tick, delay);
-        })();
-    }
-
-    /* ---------- reveal on scroll ---------- */
-    const revealSel = '.section-label, .section-title, .about-box, .stat, .timeline-item, .experience-card, .journey-box, .skill, .contact h2, .contact p, .contact .button';
-    if (!reduce && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(entries => entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            e.target.classList.add('in');
-            setTimeout(() => { e.target.style.transitionDelay = ''; }, 1600);
-            io.unobserve(e.target);
-        }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-        $$(revealSel).forEach(el => {
-            if (el.closest('.hero')) return;
-            const sibs = [...el.parentElement.children].filter(c => c.matches(revealSel));
-            el.style.transitionDelay = Math.min(sibs.indexOf(el), 8) * 80 + 'ms';
-            el.classList.add('reveal');
-            io.observe(el);
-        });
-    }
-
-    /* ---------- count-up stats ---------- */
-    $$('.stat h3').forEach(h => {
-        const m = h.textContent.trim().match(/^(\d+)(.*)$/);
-        if (!m || reduce) return;
-        const target = +m[1], pad = m[1].length, suffix = m[2];
-        const fmt = v => String(v).padStart(pad, '0') + suffix;
-        h.textContent = fmt(0);
-        const io = new IntersectionObserver(([e]) => {
-            if (!e.isIntersecting) return;
-            io.disconnect();
-            const start = performance.now();
-            (function step(now) {
-                const t = Math.min((now - start) / 1400, 1);
-                h.textContent = fmt(Math.round(target * (1 - Math.pow(1 - t, 3))));
-                if (t < 1) requestAnimationFrame(step);
-            })(start);
-        }, { threshold: 0.6 });
-        io.observe(h);
-    });
-
-    /* ---------- active nav link + nav kuromi flip ---------- */
-    const links = $$('.nav-links a');
-    const navK = $('.nav-kuromi');
-    const navFlip = () => {
-        if (reduce) return;
-        navK.animate([
-            { transform: 'translateX(-50%) translateY(0) rotate(0deg)' },
-            { transform: 'translateX(-50%) translateY(-20px) rotate(180deg)', offset: 0.45 },
-            { transform: 'translateX(-50%) translateY(0) rotate(360deg)' }
-        ], { duration: 750, easing: 'ease-out' });
-    };
-    let current = '';
-    const secIO = new IntersectionObserver(entries => entries.forEach(e => {
-        if (!e.isIntersecting || e.target.id === current) return;
-        current = e.target.id;
-        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-        navFlip();
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    $$('section[id]').forEach(s => secIO.observe(s));
-
-    /* ---------- kuromi party (easter egg) ---------- */
-    let partying = false;
-    function kuromiParty() {
-        if (partying) return;
-        partying = true;
-        setTimeout(() => { partying = false; }, 3500);
-        toast('✦ KUROMI PARTY ✦ 💀🎀');
-        if (reduce) return;
-        for (let i = 0; i < 26; i++) {
-            const im = document.createElement('img');
-            im.src = 'kuromi.png';
-            im.alt = '';
-            im.className = 'rain';
-            im.style.width = rand(36, 90) + 'px';
-            im.style.left = rand(-3, 97) + 'vw';
-            document.body.appendChild(im);
-            im.animate([
-                { transform: `translateY(-130px) rotate(${rand(-40, 40)}deg)` },
-                { transform: `translateY(${innerHeight + 160}px) rotate(${rand(-360, 360)}deg)` }
-            ], { duration: rand(2200, 4200), delay: rand(0, 1200), easing: 'cubic-bezier(.3,.1,.7,1)', fill: 'backwards' })
-                .onfinish = () => im.remove();
-        }
-        for (let i = 0; i < 6; i++) {
-            setTimeout(() => burst(rand(0.1, 0.9) * innerWidth, rand(0.2, 0.7) * innerHeight, 10,
-                ['♡', '🖤', '💀', '🎀', '✦']), i * 250);
-        }
-    }
-    navK.addEventListener('click', () => { navFlip(); kuromiParty(); });
-    let keys = '';
-    addEventListener('keydown', e => {
-        if (e.key.length !== 1) return;
-        keys = (keys + e.key.toLowerCase()).slice(-6);
-        if (keys === 'kuromi') kuromiParty();
-    });
-
-    /* ---------- bats flying by ---------- */
-    function bat() {
-        const b = document.createElement('span');
-        b.className = 'bat';
-        b.textContent = '🦇';
-        const ltr = Math.random() < 0.5;
-        b.style.top = rand(0.15, 0.6) * innerHeight + 'px';
-        document.body.appendChild(b);
-        const frames = [];
-        for (let k = 0; k <= 16; k++) {
-            const t = k / 16;
-            const x = ltr ? -60 + (innerWidth + 120) * t : innerWidth + 60 - (innerWidth + 120) * t;
-            frames.push({ transform: `translate(${x}px, ${Math.sin(t * Math.PI * 4) * 30 - t * 80}px) scaleX(${ltr ? -1 : 1})` });
-        }
-        b.animate(frames, { duration: rand(4500, 7000), easing: 'linear' }).onfinish = () => b.remove();
-        setTimeout(bat, rand(9000, 17000));
-    }
-    if (!reduce) setTimeout(bat, 4000);
-
-    /* ---------- tap anywhere for a tiny pookie burst ---------- */
-    addEventListener('pointerdown', e => {
-        if (e.target.closest('a, button, .roam-kuromi, .card-inner, .nav-kuromi')) return;
-        burst(e.clientX, e.clientY, 6, ['♡', '✦', '✧'], 20, 45);
-    });
-
-    /* ---------- roaming, jumping, dodging kuromi ---------- */
-    const roam = $('.roam-kuromi');
-    const rImg = roam.querySelector('img');
-    const bubble = roam.querySelector('.bubble');
-    const lines = ['Keep scrolling! ♡', 'Boo! ✦', 'Hehe~', 'Wheee!', 'Catch me!', 'Nice portfolio, right?', 'Hire Aiman! ✧', 'Pookie alert 🎀'];
-    let pos = { x: 0, y: 0 }, jumping = false, acc = 0, lastY = scrollY, hops = 0, bubbleTimer;
-    let caught = 0, lastDodge = 0, near = false;
-
-    const size = () => roam.offsetWidth || 88;
-    const place = () => { roam.style.transform = `translate(${pos.x}px, ${pos.y}px)`; };
-    function setEdge() {
-        const w = size();
-        roam.classList.toggle('edge-left', pos.x < 90);
-        roam.classList.toggle('edge-right', pos.x > innerWidth - w - 90);
-    }
-    function home() {
-        pos = { x: innerWidth - size() - 24, y: innerHeight - size() * 1.1 - 24 };
-        place();
-        setEdge();
-    }
-    function pickSpot() {
-        const w = size(), h = w * 1.1;
-        const minX = 12, maxX = innerWidth - w - 12;
-        const minY = Math.max(140, innerHeight * 0.3), maxY = innerHeight - h - 16;
-        let x, tries = 0;
-        do { x = rand(minX, maxX); } while (Math.abs(x - pos.x) < Math.min(200, innerWidth * 0.3) && ++tries < 12);
-        return { x, y: rand(minY, Math.max(minY, maxY)) };
-    }
-    function say(text) {
-        bubble.textContent = text || pick(lines);
-        bubble.classList.add('show');
-        clearTimeout(bubbleTimer);
-        bubbleTimer = setTimeout(() => bubble.classList.remove('show'), 1800);
-    }
-    function landingPuff() {
-        const w = size(), cx = pos.x + w / 2, cy = pos.y + w * 1.05;
-        for (let i = 0; i < 6; i++) {
-            const ang = Math.PI + (i / 5) * Math.PI;
-            particle(cx, cy, i % 2 ? '✦' : '✧', Math.cos(ang) * rand(30, 55), Math.sin(ang) * rand(10, 30), 700,
-                rand(9, 14), i % 2 ? PINK : LAV);
-        }
-    }
-    function jump(to) {
-        if (jumping) return;
-        jumping = true;
-        bubble.classList.remove('show');
-        const from = { ...pos };
-        const dir = to.x >= from.x ? 1 : -1;
-        const apex = Math.min(from.y, to.y) - rand(90, 200);
-        const ctrl = 2 * apex - (from.y + to.y) / 2;
-        const dist = Math.hypot(to.x - from.x, to.y - from.y);
-        const dur = Math.min(1000, 550 + dist * 0.5);
-        const spin = (++hops % 4 === 0) ? 360 * dir : 0;
-
-        const frames = [];
-        const N = 28;
-        for (let k = 0; k <= N; k++) {
-            const t = k / N;
-            const x = from.x + (to.x - from.x) * t;
-            const y = (1 - t) ** 2 * from.y + 2 * (1 - t) * t * ctrl + t * t * to.y;
-            frames.push({ transform: `translate(${x}px, ${y}px) rotate(${Math.sin(t * Math.PI) * 16 * dir}deg)` });
-        }
-
-        pos = to;
-        place();
-        setEdge();
-        roam.animate(frames, { duration: dur, easing: 'linear' });
-        rImg.animate([
-            { transform: 'scale(1.2, .78) rotate(0deg)' },
-            { transform: 'scale(.88, 1.15) rotate(0deg)', offset: 0.18 },
-            { transform: `scale(1, 1) rotate(${spin}deg)`, offset: 0.82 },
-            { transform: `scale(1.25, .75) rotate(${spin}deg)`, offset: 0.9 },
-            { transform: `scale(1, 1) rotate(${spin}deg)` }
-        ], { duration: dur, easing: 'ease-out' }).onfinish = () => {
-            jumping = false;
-            landingPuff();
-            if (Math.random() < 0.3) say();
-        };
-    }
-
-    home();
-
-    addEventListener('scroll', () => {
-        const y = scrollY;
-        roam.classList.toggle('show', y > 140);
-        acc += Math.abs(y - lastY);
-        lastY = y;
-        if (!reduce && y > 140 && acc > 260 && !jumping) {
-            acc = 0;
-            jump(pickSpot());
-        }
-    }, { passive: true });
-
-    /* she tries to dodge your cursor… sometimes */
-    if (finePointer && !reduce) {
-        addEventListener('pointermove', e => {
-            if (!roam.classList.contains('show')) return;
-            const w = size();
-            const isNear = Math.hypot(e.clientX - (pos.x + w / 2), e.clientY - (pos.y + w / 2)) < w * 0.95;
-            if (isNear && !near && !jumping && performance.now() - lastDodge > 1500 && Math.random() < 0.55) {
-                lastDodge = performance.now();
-                jump(pickSpot());
-                setTimeout(() => say(pick(['Too slow~ 💀', 'Nope! ♡', 'Hehe, missed!', 'Catch me if you can ✦'])), 600);
-            }
-            near = isNear;
-        }, { passive: true });
-    }
-
-    roam.addEventListener('click', () => {
-        const w = size();
-        burst(pos.x + w / 2, pos.y + w / 2, 12, ['♡', '🖤', '♡', '💀'], 50, 90);
-        caught++;
-        if (caught === 5) {
-            toast('🏆 Certified Kuromi catcher! 🖤');
-            kuromiParty();
-        } else {
-            toast(`You caught Kuromi! 🖤 × ${caught}`);
-        }
-        if (reduce) { say('Hehe~ ♡'); return; }
-        jump(pickSpot());
-        setTimeout(() => say('Hehe~ ♡'), 650);
-    });
-
-    addEventListener('resize', () => {
-        const w = size();
-        pos.x = clamp(pos.x, 12, innerWidth - w - 12);
-        pos.y = clamp(pos.y, 120, innerHeight - w * 1.1 - 12);
-        place();
-        setEdge();
-        measure();
-    });
-
-    /* ---------- sparkle cursor trail (desktop only) ---------- */
-    if (finePointer && !reduce) {
-        let last = 0;
-        addEventListener('pointermove', e => {
-            const now = performance.now();
-            if (now - last < 45) return;
-            last = now;
-            const ch = Math.random() < 0.06 ? '💀' : (Math.random() < 0.5 ? '✦' : '♡');
-            particle(e.clientX, e.clientY, ch, rand(-15, 15), rand(20, 45), 800, rand(8, 14),
-                Math.random() < 0.5 ? PINK : LAV);
-        }, { passive: true });
-    }
-})();
-</script>
-
+<p class="module-note" role="note">✦ the static version is showing. for the full 3D magic, open this page through a local server (e.g. <code>npx serve</code>) or the live site ♡</p>
+<noscript><style>.loader{display:none}</style></noscript>
 </body>
 </html>
