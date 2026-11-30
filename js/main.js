@@ -3,6 +3,8 @@ import { $, $$, pick, reduce, on, emit, remeasure } from './core.js';
 import { initNav, initProgress, initReveal, initSky, initRibbons, initDepth, initHero } from './scroll.js';
 import { initTyping, initCountUps, initTilt, initMagnetic, initTrail, initTaps, initParty, initBats, kuromiParty } from './fun.js';
 import { initKuromi } from './kuromi.js';
+import { initThreeD } from './three-d.js';
+import { initThreeHero } from './three-hero.js';
 
 const root = document.documentElement;
 root.classList.add('booted');
@@ -55,14 +57,25 @@ initDepth();
 initHero();
 initTyping();
 initCountUps();
-initTilt();
+initTilt('.journey-box');
 initMagnetic();
 initTrail();
 initTaps();
 initParty();
 initBats();
 initKuromi();
-initReveal();
+initThreeD();
+initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
+
+/* lazy 3D hero once the loader is gone and the hero is visible */
+on('loaded', () => {
+    const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        initThreeHero();
+    });
+    io.observe($('.hero'));
+});
 
 on('kuromi-caught', n => { if (n === 5) kuromiParty('catch'); });
 remeasure();

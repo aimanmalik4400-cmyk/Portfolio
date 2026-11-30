@@ -1,7 +1,7 @@
 /* effects.css — decorative layers, motion, pookie bits ✦ */
 
 /* section content sits above the fixed decorative layers */
-main > section > *:not(.hero-kuromi):not(.depth) { position: relative; z-index: 2; }
+main > section > *:not(.hero-kuromi):not(.depth):not(.hero-gl) { position: relative; z-index: 2; }
 
 /* heart cursor (desktop) */
 @media (pointer: fine) {
