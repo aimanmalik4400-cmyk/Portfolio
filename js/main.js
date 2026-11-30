@@ -11,6 +11,9 @@ import { initGame } from './game.js';
 import { initPlayground } from './playground.js';
 import { initStickers } from './stickers.js';
 import { initSettings } from './settings.js';
+import { initAchievements } from './achievements.js';
+import { initTerminal } from './terminal.js';
+import { initMeta } from './meta.js';
 
 const root = document.documentElement;
 root.classList.add('booted');
@@ -75,7 +78,11 @@ initSettings();
 initPet();
 initGame();
 initPlayground();
-initStickers();
+const book = initStickers();
+on('stickers-open', () => book.open());
+initAchievements();
+initTerminal();
+initMeta();
 initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
 
 /* lazy 3D hero once the loader is gone and the hero is visible */

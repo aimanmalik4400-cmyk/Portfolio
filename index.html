@@ -15,6 +15,8 @@
 <link rel="stylesheet" href="css/three-d.css">
 <link rel="stylesheet" href="css/scroll-fx.css">
 <link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/meta.css">
+<link rel="stylesheet" href="css/print.css" media="print">
 <script type="module" src="js/main.js"></script>
 <script>
 /* if ES modules can't run (e.g. Chrome blocks them on file://), keep the static site and say why */
@@ -465,16 +467,36 @@ setTimeout(function () {
     <li role="none" class="ctx-hint">native menu: hold shift</li>
 </ul>
 
+<!-- PRINT-ONLY one-page résumé -->
+<article class="print-resume" aria-hidden="true">
+    <header><h1>Aiman Malik</h1><p>BS Computer Science (Semester 01) · Air University, Islamabad</p>
+        <p>aimanmalik4400@gmail.com · instagram.com/aim.an9110 (@aim.an9110)</p></header>
+    <h2>Education</h2>
+    <ul><li><b>BS Computer Science</b>, Air University, Islamabad. Semester 01, in progress</li>
+        <li><b>Intermediate (FSc)</b>, Islamabad College for Girls (ICG), F-6/2, Islamabad</li>
+        <li><b>Matriculation</b>, Islamabad College for Girls (ICG), F-6/2, Islamabad</li></ul>
+    <h2>Experience</h2>
+    <ul><li><b>Teaching</b>, approximately two years: explaining concepts, communication, patience, managing responsibilities, leadership</li></ul>
+    <h2>Currently learning</h2>
+    <ul><li>Programming fundamentals in C++: variables, loops, functions, structs</li></ul>
+    <h2>Skills</h2>
+    <p>Communication · Teaching · Time Management · Teamwork · Creativity · Problem Solving · C++ (learning) · Adaptability</p>
+</article>
+
 <!-- FOOTER -->
 <footer class="site-footer">
-    <p>Designed with <span aria-hidden="true">♥</span><span class="sr-only">love</span> by Aiman Malik · © 2026</p>
+    <p>Designed with <button class="footer-heart" type="button" aria-label="play a heartbeat">♥</button> by Aiman Malik · © 2026</p>
+    <svg class="ecg" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 20 H90 l8 -4 l6 4 h10 l6 -18 l8 34 l6 -16 h14 l6 -6 l8 6 H300"/></svg>
+    <p class="presence"></p>
+    <button class="ach-ring" type="button"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15"/><circle class="arc" cx="18" cy="18" r="15"/></svg><span>secrets found: <b class="ach-count">0 / 15</b></span></button>
     <p class="footer-links">
         <a href="mailto:aimanmalik4400@gmail.com" aria-label="email aiman">aimanmalik4400@gmail.com</a>
         <span aria-hidden="true">·</span>
         <a href="https://www.instagram.com/aim.an9110/" target="_blank" rel="noopener" aria-label="aiman on instagram (opens in a new tab)">@aim.an9110</a>
     </p>
     <div class="footer-kuromi" aria-hidden="true"><img src="kuromi.png" alt="" width="70" height="80"><span class="zzz"><i>z</i><i>Z</i><i>z</i></span></div>
-    <p class="secret-hint">psst… type <b>kuromi</b> or click the little one in the navbar ♡</p>
+    <p class="secret-hint">psst… press <b>?</b> for secrets, <b>`</b> for a terminal, or type <b>kuromi</b> ♡</p>
+    <img class="print-kuromi" src="kuromi.png" alt="" width="60" height="70">
 </footer>
 
 <p class="module-note" role="note">✦ the static version is showing. for the full 3D magic, open this page through a local server (e.g. <code>npx serve</code>) or the live site ♡</p>

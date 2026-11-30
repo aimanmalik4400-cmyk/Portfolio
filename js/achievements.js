@@ -1,0 +1,76 @@
+/* achievements.js — "secrets found: n / 15" with a footer ring, toast + confetti badge, persisted 🏆 */
+import { $, store, on, emit, toast, burst, blip, pkTime } from './core.js';
+
+export const LIST = [
+    ['terminal', 'found the terminal', '🎀', 'press ` or the 🎀 button'],
+    ['xray', 'x-ray vision', '🩻', 'press X'],
+    ['catcher', 'caught 5 kuromis', '🖤', 'click her five times'],
+    ['fed', 'fed kuromi', '🍓', 'drag her a treat'],
+    ['woke', 'woke her up', '⏰', 'let her fall asleep, then wake her'],
+    ['scroll100', 'scrolled 100 m', '📏', 'keep scrolling…'],
+    ['typed', 'typed "kuromi"', '⌨️', 'just type her name'],
+    ['konami', 'konami code', '🎮', '↑↑↓↓←→←→BA'],
+    ['night', 'visited at night', '🌙', 'come back after 10pm (Islamabad)'],
+    ['reader', 'read every education page', '📚', 'turn every page'],
+    ['idcard', 'flipped the ID card', '🪪', 'hover or press the ID'],
+    ['popper', 'popped 10 trinkets', '💥', 'click the 3D hero trinkets'],
+    ['rightclick', 'right-clicked', '🖱️', 'right-click anywhere'],
+    ['comeback', 'came back after leaving the tab', '🥺', 'switch tabs and return'],
+    ['stickers', 'found every sticker', '📒', 'look closely around the page']
+];
+export const ach = { got: new Set(store.get('ach', [])) };
+
+export function unlock(id) {
+    if (ach.got.has(id)) return;
+    const a = LIST.find(x => x[0] === id);
+    if (!a) return;
+    ach.got.add(id);
+    store.set('ach', [...ach.got]);
+    toast(`${a[2]} secret unlocked: ${a[1]} (${ach.got.size}/${LIST.length})`, 3000);
+    const badge = document.createElement('div');
+    badge.className = 'badge-pop'; badge.textContent = a[2]; badge.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(badge);
+    setTimeout(() => badge.remove(), 2200);
+    burst(innerWidth / 2, innerHeight - 90, 18, ['🎉', '✦', '♡', a[2]], 60, 160);
+    blip('win');
+    render();
+    emit('achievement', id);
+}
+
+function render() {
+    const ring = $('.ach-ring');
+    if (!ring) return;
+    ring.style.setProperty('--pct', ach.got.size / LIST.length);
+    $('.ach-count').textContent = `${ach.got.size} / ${LIST.length}`;
+    ring.setAttribute('aria-label', `secrets found: ${ach.got.size} of ${LIST.length}. open the list`);
+}
+
+export function initAchievements() {
+    render();
+    on('terminal-opened', () => unlock('terminal'));
+    on('xray-on', () => unlock('xray'));
+    on('kuromi-caught', n => n >= 5 && unlock('catcher'));
+    on('fed-kuromi', () => unlock('fed'));
+    on('woke-kuromi', () => unlock('woke'));
+    on('odometer', m => m >= 100 && unlock('scroll100'));
+    on('typed-kuromi', () => unlock('typed'));
+    on('konami', () => unlock('konami'));
+    on('read-all-pages', () => unlock('reader'));
+    on('id-flip', () => unlock('idcard'));
+    on('trinket-pop', n => n >= 10 && unlock('popper'));
+    on('right-click', () => unlock('rightclick'));
+    on('comeback', () => unlock('comeback'));
+    on('all-stickers', () => unlock('stickers'));
+    const { h } = pkTime();
+    if (h >= 22 || h < 5) setTimeout(() => unlock('night'), 4000);
+
+    /* konami */
+    const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    let i = 0;
+    addEventListener('keydown', e => {
+        const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        i = k === K[i] ? i + 1 : (k === K[0] ? 1 : 0);
+        if (i === K.length) { i = 0; emit('konami'); toast('↑↑↓↓←→←→BA… cheat mode: infinite pookie 🎮'); }
+    });
+    $('.ach-ring')?.addEventListener('click', () => emit('cheatsheet-open'));
+}

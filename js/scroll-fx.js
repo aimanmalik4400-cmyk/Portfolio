@@ -168,7 +168,7 @@ function initJuice() {
         sv += (target - s) * 0.18; sv *= 0.72; s += sv;
         if (Math.abs(s) < 0.01 && Math.abs(target) < 0.01) { if (s) { s = 0; root.style.setProperty('--skew', 0); root.style.setProperty('--ab', 0); } return; }
         root.style.setProperty('--skew', s.toFixed(2));
-        root.style.setProperty('--ab', (Math.abs(s) * 0.7).toFixed(2));
+        root.style.setProperty('--ab', (Math.abs(s) * 0.4).toFixed(2));
     });
 }
 
