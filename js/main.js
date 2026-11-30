@@ -5,6 +5,7 @@ import { initTyping, initCountUps, initTilt, initMagnetic, initTrail, initTaps, 
 import { initKuromi } from './kuromi.js';
 import { initThreeD } from './three-d.js';
 import { initThreeHero } from './three-hero.js';
+import { initScrollFx } from './scroll-fx.js';
 
 const root = document.documentElement;
 root.classList.add('booted');
@@ -50,7 +51,6 @@ if (loader) {
 
 /* ---------- boot everything ---------- */
 initNav();
-initProgress();
 initSky();
 initRibbons();
 initDepth();
@@ -65,6 +65,7 @@ initParty();
 initBats();
 initKuromi();
 initThreeD();
+initScrollFx();
 initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
 
 /* lazy 3D hero once the loader is gone and the hero is visible */

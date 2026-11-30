@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/three-d.css">
+<link rel="stylesheet" href="css/scroll-fx.css">
 <script type="module" src="js/main.js"></script>
 <script>
 /* if ES modules can't run (e.g. Chrome blocks them on file://), keep the static site and say why */
@@ -33,7 +34,10 @@ setTimeout(function () {
     <div class="loader-bar"><i></i></div>
 </div>
 
-<div class="scroll-progress" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><img class="runner" src="kuromi.png" alt="" width="34" height="40"></div>
+<canvas class="warp" aria-hidden="true"></canvas>
+<svg class="kpath" aria-hidden="true"><path/></svg>
+<div class="odometer" aria-hidden="true">you've scrolled <b>0.0 m</b> ✦</div>
 <div class="sky" aria-hidden="true"></div>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="floaties" aria-hidden="true"></div>
@@ -67,6 +71,7 @@ setTimeout(function () {
             <li><a href="#education">Education</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#learning">Learning</a></li>
+            <li><a href="#loves">Loves</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
@@ -309,6 +314,24 @@ setTimeout(function () {
 
 </section>
 
+<!-- LITTLE THINGS I LOVE: pinned horizontal polaroid band -->
+<section class="loves" id="loves" aria-labelledby="loves-title">
+    <div class="loves-pin">
+        <div class="loves-sticky">
+            <p class="section-label">A FEW OF MY FAVOURITE THINGS</p>
+            <h2 class="section-title" id="loves-title">Little Things I <span>Love</span></h2>
+            <ul class="polaroids">
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #1"><span class="pic" aria-hidden="true">🖤</span><span class="cap">TODO(aiman): favourite thing #1</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #2"><span class="pic" aria-hidden="true">🎀</span><span class="cap">TODO(aiman): favourite thing #2</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #3"><span class="pic" aria-hidden="true">💀</span><span class="cap">TODO(aiman): favourite thing #3</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #4"><span class="pic" aria-hidden="true">🦇</span><span class="cap">TODO(aiman): favourite thing #4</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #5"><span class="pic" aria-hidden="true">🌙</span><span class="cap">TODO(aiman): favourite thing #5</span></li>
+                <li class="polaroid" data-todo="TODO(aiman): favourite thing #6"><span class="pic" aria-hidden="true">✦</span><span class="cap">TODO(aiman): favourite thing #6</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
 <!-- SKILLS: a 3D tag globe (falls back to a plain list) -->
 <section class="skills-section" id="skills" aria-labelledby="skills-title">
 
@@ -374,6 +397,7 @@ setTimeout(function () {
         <span aria-hidden="true">·</span>
         <a href="https://www.instagram.com/aim.an9110/" target="_blank" rel="noopener" aria-label="aiman on instagram (opens in a new tab)">@aim.an9110</a>
     </p>
+    <div class="footer-kuromi" aria-hidden="true"><img src="kuromi.png" alt="" width="70" height="80"><span class="zzz"><i>z</i><i>Z</i><i>z</i></span></div>
     <p class="secret-hint">psst… type <b>kuromi</b> or click the little one in the navbar ♡</p>
 </footer>
 
