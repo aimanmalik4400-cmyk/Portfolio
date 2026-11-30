@@ -6,6 +6,11 @@ import { initKuromi } from './kuromi.js';
 import { initThreeD } from './three-d.js';
 import { initThreeHero } from './three-hero.js';
 import { initScrollFx } from './scroll-fx.js';
+import { initPet } from './pet.js';
+import { initGame } from './game.js';
+import { initPlayground } from './playground.js';
+import { initStickers } from './stickers.js';
+import { initSettings } from './settings.js';
 
 const root = document.documentElement;
 root.classList.add('booted');
@@ -66,6 +71,11 @@ initBats();
 initKuromi();
 initThreeD();
 initScrollFx();
+initSettings();
+initPet();
+initGame();
+initPlayground();
+initStickers();
 initReveal(', .lanyard, .book-stage, .chalk-stage, .globe-stage, .envelope-stage');
 
 /* lazy 3D hero once the loader is gone and the hero is visible */

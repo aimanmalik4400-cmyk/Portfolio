@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/effects.css">
 <link rel="stylesheet" href="css/three-d.css">
 <link rel="stylesheet" href="css/scroll-fx.css">
+<link rel="stylesheet" href="css/ui.css">
 <script type="module" src="js/main.js"></script>
 <script>
 /* if ES modules can't run (e.g. Chrome blocks them on file://), keep the static site and say why */
@@ -64,6 +65,12 @@ setTimeout(function () {
         <span aria-hidden="true">🎀</span> menu
     </button>
 
+    <div class="nav-tools">
+        <button class="tool theme-toggle" type="button" aria-pressed="false" aria-label="switch to sweet dreams (light) theme"><span aria-hidden="true">🌙</span></button>
+        <button class="tool sound-toggle" type="button" aria-pressed="false" aria-label="sound effects: off"><span aria-hidden="true">🔇</span></button>
+        <button class="tool term-toggle" type="button" aria-label="open the terminal (shortcut: backtick)"><span aria-hidden="true">🎀</span></button>
+    </div>
+
     <nav aria-label="sections">
         <ul class="nav-links" id="nav-links">
             <li><a href="#intro">Home</a></li>
@@ -87,7 +94,8 @@ setTimeout(function () {
     <img class="hero-kuromi" src="kuromi.png" alt="" aria-hidden="true">
 
     <div class="hero-text">
-        <p class="tag">✦ WELCOME TO MY LITTLE WORLD ✦</p>
+        <button class="hidden-sticker hs-moon" type="button" data-sticker="moon" aria-label="a hidden sticker! collect it"></button>
+    <p class="tag">✦ WELCOME TO MY LITTLE WORLD ✦</p>
 
         <h1 id="hero-title">Hi, I'm <span class="name">Aiman Malik</span></h1>
 
@@ -125,6 +133,7 @@ setTimeout(function () {
 <!-- ABOUT: who she is (not where she studies; that's the flipbook's job) -->
 <section class="about" id="about" aria-labelledby="about-title">
 
+    <button class="hidden-sticker hs-bow" type="button" data-sticker="bow" aria-label="a hidden sticker! collect it"></button>
     <p class="section-label">A LITTLE ABOUT MYSELF</p>
 
     <div class="about-heading">
@@ -256,6 +265,7 @@ setTimeout(function () {
 <!-- EXPERIENCE: a chalkboard -->
 <section class="experience" id="experience" aria-labelledby="exp-title">
 
+    <button class="hidden-sticker hs-skull" type="button" data-sticker="skull" aria-label="a hidden sticker! collect it"></button>
     <p class="section-label">WHAT I HAVE DONE</p>
     <h2 class="section-title" id="exp-title">My <span>Experience</span></h2>
 
@@ -296,20 +306,26 @@ setTimeout(function () {
 
 </section>
 
-<!-- LEARNING: replaces "current journey"; becomes the C++ playground -->
+<!-- LEARNING: C++ playground ("projects" stand-in, honest simulation) -->
 <section class="learning" id="learning" aria-labelledby="learn-title">
 
+    <button class="hidden-sticker hs-star" type="button" data-sticker="star" aria-label="a hidden sticker! collect it"></button>
     <p class="section-label">WHAT I'M LEARNING RIGHT NOW</p>
     <h2 class="section-title" id="learn-title">My <span>C++ Era</span></h2>
 
-    <div class="journey-box" data-tilt-scroll>
-        <div class="big-icon" aria-hidden="true">💻</div>
-        <h3>programming fundamentals, one semicolon at a time</h3>
-        <p>
-            variables, loops, functions, structs, and the eternal fight with
-            a missing <code>;</code>. no big projects yet, just a lot of tiny
-            programs that finally run ✧
-        </p>
+    <div class="playground" data-tilt-scroll>
+        <div class="pg-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="pg-tabs" role="tablist" aria-label="C++ snippets"></div>
+        </div>
+        <div class="pg-body">
+            <pre class="pg-code" tabindex="0" aria-label="C++ source code"><code></code></pre>
+            <div class="pg-side">
+                <button class="pg-run button" type="button">▶ compile &amp; run</button>
+                <p class="pg-note">✦ simulation: nothing really compiles here, it plays a pre-written output. no projects yet, just practice ♡</p>
+            </div>
+        </div>
+        <pre class="pg-out" aria-live="polite" aria-label="program output"><span class="muted">$ waiting for you to press ▶ …</span></pre>
     </div>
 
 </section>
@@ -335,6 +351,7 @@ setTimeout(function () {
 <!-- SKILLS: a 3D tag globe (falls back to a plain list) -->
 <section class="skills-section" id="skills" aria-labelledby="skills-title">
 
+    <button class="hidden-sticker hs-bat" type="button" data-sticker="bat" aria-label="a hidden sticker! collect it"></button>
     <p class="section-label">WHAT MAKES ME ME</p>
     <h2 class="section-title" id="skills-title">My <span>Superpowers</span></h2>
 
@@ -364,6 +381,7 @@ setTimeout(function () {
 <section class="contact" id="contact" aria-labelledby="contact-title">
 
     <div class="stars" aria-hidden="true">✦ ♡ ✧</div>
+    <button class="hidden-sticker hs-heart" type="button" data-sticker="heart" aria-label="a hidden sticker! collect it"></button>
     <p class="section-label">THANK YOU FOR STOPPING BY</p>
 
     <div class="envelope-stage" data-sway>
@@ -388,6 +406,64 @@ setTimeout(function () {
 </section>
 
 </main>
+
+
+<!-- PET DOCK: keyboard-friendly kuromi actions + treat tray + hearts meter -->
+<div class="pet-dock">
+    <button class="pet-toggle" type="button" aria-expanded="false" aria-controls="pet-panel"><span aria-hidden="true">🖤</span> pet kuromi</button>
+    <div class="pet-panel" id="pet-panel" hidden>
+        <p class="pet-state">kuromi is <b>idle</b></p>
+        <div class="hearts-meter" role="meter" aria-label="kuromi happiness" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i></i></div>
+        <p class="tray-label">drag a treat to her (or press one):</p>
+        <div class="treats">
+            <button class="treat" type="button" data-treat="🍓" aria-label="feed kuromi a strawberry">🍓</button>
+            <button class="treat" type="button" data-treat="🍰" aria-label="feed kuromi cake">🍰</button>
+            <button class="treat" type="button" data-treat="🍙" aria-label="feed kuromi an onigiri">🍙</button>
+        </div>
+        <div class="pet-actions">
+            <button type="button" data-act="pat">pat ♡</button>
+            <button type="button" data-act="wake">wake up</button>
+            <button type="button" data-act="hop">hop!</button>
+            <button type="button" data-act="game">catch game 🎮</button>
+        </div>
+    </div>
+</div>
+
+<!-- CATCH GAME HUD -->
+<div class="game-hud" hidden>
+    <span>⏱ <b class="g-time">30</b>s</span>
+    <span>score <b class="g-score">0</b></span>
+    <span>combo <b class="g-combo">x1</b></span>
+    <button type="button" class="g-quit" aria-label="quit game">✕</button>
+</div>
+<div class="game-result" role="dialog" aria-modal="true" aria-labelledby="g-title" hidden>
+    <div class="gr-card">
+        <h2 id="g-title">time's up ✦</h2>
+        <p class="gr-score"></p>
+        <p class="gr-rank"></p>
+        <p class="gr-best"></p>
+        <div class="gr-actions"><button type="button" class="button g-again">again!</button><button type="button" class="button ghost g-close">close</button></div>
+    </div>
+</div>
+
+<!-- STICKER BOOK -->
+<button class="sticker-tab" type="button" aria-expanded="false" aria-controls="sticker-book"><span aria-hidden="true">📒</span><span class="sr-only">sticker book</span> <b class="sticker-count">0</b></button>
+<aside class="sticker-book" id="sticker-book" aria-label="sticker book" hidden>
+    <h2>sticker book ✦</h2>
+    <p class="sb-help">find hidden stickers around the page. drag a found one onto the page (or press it to drop it in view).</p>
+    <ul class="sb-grid"></ul>
+    <button type="button" class="button ghost sb-peel">peel all off</button>
+</aside>
+<div class="placed-stickers" aria-hidden="true"></div>
+
+<!-- CUSTOM RIGHT-CLICK MENU -->
+<ul class="ctx-menu" role="menu" hidden>
+    <li role="none"><button role="menuitem" type="button" data-ctx="copy">♡ copy link to this section</button></li>
+    <li role="none"><button role="menuitem" type="button" data-ctx="xray">✦ toggle x-ray</button></li>
+    <li role="none"><button role="menuitem" type="button" data-ctx="bats">💀 summon bats</button></li>
+    <li role="none"><button role="menuitem" type="button" data-ctx="terminal">🎀 open terminal</button></li>
+    <li role="none" class="ctx-hint">native menu: hold shift</li>
+</ul>
 
 <!-- FOOTER -->
 <footer class="site-footer">
